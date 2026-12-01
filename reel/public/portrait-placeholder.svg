@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1340" viewBox="0 0 1080 1340">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="46%" r="55%">
+      <stop offset="0" stop-color="#5a4a9a"/>
+      <stop offset="0.6" stop-color="#1a1530"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+  </defs>
+  <rect width="1080" height="1340" fill="url(#g)"/>
+  <g transform="translate(140 200) scale(25)">
+    <path d="M16 5 27 27H21L16 17 11 27H5L16 5Z" fill="#E8FFB0"/>
+    <path d="M16 5 27 27H21L16 17Z" fill="#9C84FF" opacity=".85"/>
+  </g>
+</svg>
