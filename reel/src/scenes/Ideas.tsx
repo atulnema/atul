@@ -4,9 +4,9 @@ import { ChapterHeader } from "../ChapterHeader";
 import { ideas } from "../content";
 import { C, SANS, backOut, inExpo, inOut, tw } from "../lib";
 
-export const IDEA_START = 50;
+export const IDEA_START = 45;
 export const IDEA_EACH = 30;
-export const ideasDuration = IDEA_START + ideas.length * IDEA_EACH + 4;
+export const ideasDuration = IDEA_START + ideas.length * IDEA_EACH;
 
 const dotBase: React.CSSProperties = {
   position: "absolute",

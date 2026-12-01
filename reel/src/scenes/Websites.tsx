@@ -4,7 +4,7 @@ import { ChapterHeader } from "../ChapterHeader";
 import { web } from "../content";
 import { C, Line, SANS, backOut, inExpo, inOut, tw } from "../lib";
 
-export const websitesDuration = 176;
+export const websitesDuration = 180;
 
 const PHONE_W = 450;
 const PHONE_H = 930;

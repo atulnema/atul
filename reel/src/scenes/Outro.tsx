@@ -3,7 +3,7 @@ import { AbsoluteFill, continueRender, delayRender, staticFile, useCurrentFrame 
 import { closing, person, portrait } from "../content";
 import { C, Line, Period, SANS, backOut, inExpo, inOut, tw } from "../lib";
 
-export const outroDuration = 160;
+export const outroDuration = 180;
 
 const COLS = 58;
 const ROWS = 72;

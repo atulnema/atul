@@ -4,7 +4,7 @@ import { ChapterHeader } from "../ChapterHeader";
 import { campaigns, roas } from "../content";
 import { C, Line, SANS, SERIF, inOut, outExpo, tw } from "../lib";
 
-export const campaignsDuration = 168;
+export const campaignsDuration = 165;
 
 const CARD_W = 620;
 const CARD_H = 760;
@@ -40,7 +40,7 @@ export const Campaigns: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: C.ink, fontFamily: SANS, color: C.bone, overflow: "hidden" }}>
       {campaigns.map((c, k) => {
-        const s = 46 + k * 15;
+        const s = 45 + k * 15;
         const p = tw(f, s, s + 18, 0, 1, outExpo);
         if (f < s) return null;
         return (

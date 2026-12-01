@@ -10,7 +10,7 @@ export const Hook: React.FC = () => {
   const { fps } = useVideoConfig();
   const drop = spring({ frame: f - 30, fps, config: { damping: 15, stiffness: 150, mass: 0.8 } });
   const squash = 1 + 0.35 * Math.max(0, Math.sin(Math.min(1, Math.max(0, (f - 36) / 8)) * Math.PI)) * (f < 44 ? 1 : 0);
-  const grow = tw(f, 74, 104, 1, 95, inExpo);
+  const grow = tw(f, 88, 119, 1, 95, inExpo);
 
   return (
     <AbsoluteFill style={{ background: C.bone, fontFamily: SANS, color: C.ink }}>
@@ -55,7 +55,7 @@ export const Hook: React.FC = () => {
           fontSize: 40,
           color: "#6E6C78",
           letterSpacing: "-0.01em",
-          opacity: tw(f, 46, 60, 0, 1) * tw(f, 72, 80, 1, 0),
+          opacity: tw(f, 46, 60, 0, 1) * tw(f, 84, 92, 1, 0),
         }}
       >
         (even the big ones)

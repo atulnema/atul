@@ -3,8 +3,8 @@ import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { counter } from "../content";
 import { C, H, SANS, W, backOut, tw } from "../lib";
 
-export const STAGE_EACH = 17;
-export const counterDuration = STAGE_EACH * (counter.stages.length - 1) + 50;
+export const STAGE_EACH = 15;
+export const counterDuration = STAGE_EACH * (counter.stages.length - 1) + 45;
 
 export const Counter: React.FC = () => {
   const f = useCurrentFrame();

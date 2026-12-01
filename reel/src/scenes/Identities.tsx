@@ -5,9 +5,9 @@ import { logos } from "../content";
 import { LOGO_MARKS } from "../Logos";
 import { C, SANS, backOut, inExpo, tw } from "../lib";
 
-export const LOGO_START = 50;
-export const LOGO_EACH = 26;
-export const identitiesDuration = LOGO_START + logos.length * LOGO_EACH + 22;
+export const LOGO_START = 45;
+export const LOGO_EACH = 30;
+export const identitiesDuration = LOGO_START + logos.length * LOGO_EACH + 15;
 
 const CX = 540;
 const CY = 1010;
@@ -77,7 +77,7 @@ export const Identities: React.FC = () => {
           height: 80,
           borderRadius: "50%",
           background: C.ink,
-          scale: String(tw(f, end, end + 20, 0, 32, inExpo)),
+          scale: String(tw(f, end, end + 15, 0, 32, inExpo)),
         }}
       />
     </AbsoluteFill>
