@@ -5,3 +5,8 @@ next-env.d.ts
 *.tsbuildinfo
 .env*.local
 .DS_Store
+
+# video studio: render scratch folders and preview stills
+video-studio/**/.work/
+video-studio/**/stills/
+video-studio/**/.sheet-*/

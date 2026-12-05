@@ -1,0 +1,16 @@
+{
+  "format_id": "kinetic-typography",
+  "name": "website-visitors-no-enquiries",
+  "canvas": { "width": 1080, "height": 1920, "fps": 30 },
+  "illustrative_label": "Test render · sample copy",
+  "style": { "background": "navy", "align": "left", "max_size": 128 },
+  "beats": [
+    { "kicker": "A common problem", "lines": ["Your website", "gets visitors."], "emphasis": ["visitors."] },
+    { "lines": ["But the phone", "stays silent."], "emphasis": ["silent."] },
+    { "lines": ["Traffic is not", "the problem."], "emphasis": ["not"] },
+    { "kicker": "What's missing", "lines": ["A clear", "next step."], "emphasis": ["next", "step."],
+      "sub": ["Call. WhatsApp. Book.", "Make one action obvious."] },
+    { "lines": ["Visitors become", "enquiries when", "the path is clear."], "emphasis": ["enquiries"] }
+  ],
+  "lockup": { "wordmark": "Alfastrix Digital", "tagline": "Practical, research-led digital marketing", "logo": null, "hold": 2.4 }
+}
