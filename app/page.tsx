@@ -1,5 +1,6 @@
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
+import BrandFilm from "@/components/BrandFilm";
 import Manifesto from "@/components/Manifesto";
 import Services from "@/components/Services";
 import Process from "@/components/Process";
@@ -13,6 +14,7 @@ export default function Home() {
     <>
       <Hero />
       <Marquee />
+      <BrandFilm />
       <Manifesto />
       <Services />
       <Stats />

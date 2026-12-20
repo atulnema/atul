@@ -18,7 +18,7 @@ export default function NextSteps() {
         <RevealText
           lines={[
             <>
-              Simple, quick and <span className="font-serif font-normal italic text-acid">honest.</span>
+              Simple, quick and <span className="font-serif font-normal italic text-ember">honest.</span>
             </>,
           ]}
         />
@@ -33,7 +33,7 @@ export default function NextSteps() {
             transition={{ duration: 0.8, ease, delay: i * 0.12 }}
             className="group relative overflow-hidden rounded-3xl border border-bone/10 bg-ink-900 p-8"
           >
-            <span className="text-outline block text-8xl font-semibold leading-none tracking-tightest transition-colors duration-500 group-hover:text-acid">
+            <span className="text-outline block text-8xl font-semibold leading-none tracking-tightest transition-colors duration-500 group-hover:text-ember">
               {i + 1}
             </span>
             <h3 className="mt-8 text-2xl font-semibold tracking-tight">{s.title}</h3>
@@ -45,7 +45,7 @@ export default function NextSteps() {
                 whileInView={{ scaleX: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, ease, delay: 0.4 + i * 0.12 }}
-                className="absolute bottom-0 left-0 h-0.5 w-full origin-left bg-gradient-to-r from-acid to-iris"
+                className="absolute bottom-0 left-0 h-0.5 w-full origin-left bg-gradient-to-r from-ember to-steel"
               />
             )}
           </motion.div>

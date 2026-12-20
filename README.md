@@ -16,7 +16,7 @@ npm run lint     # type-check
 
 | Route | What's on it | Signature motion |
 | --- | --- | --- |
-| `/` Home | Hero, capabilities ticker, manifesto, services overview, stats, case studies, process, testimonials, latest articles | Rotating blurred keyword, word-by-word scroll highlight, pinned horizontal case-study scroll |
+| `/` Home | Hero, capabilities ticker, brand film, manifesto, services overview, stats, case studies, process, testimonials, latest articles | Rotating blurred keyword, word-by-word scroll highlight, pinned horizontal case-study scroll |
 | `/about` | Story, values, stats, timeline, "not your typical agency" comparison | 3D tilt cards, scroll-drawn timeline, row-by-row comparison reveal |
 | `/services` | Six services with deliverables, process, engagement models, FAQ | Sticky stacking service cards, accordion FAQ |
 | `/work` | Filterable case-study grid | Layout-animated filters, card expands into a full case-study modal (shared element) |
@@ -25,7 +25,7 @@ npm run lint     # type-check
 
 ## Site-wide motion
 
-- **Preloader** on first visit only (0 to 100 counter, curved curtain exit)
+- **Preloader** on first visit only: the owl outline draws itself, the eyes ignite, then a curved curtain exit
 - **Page transitions**: a curtain with the page name sweeps away on every navigation (`app/template.tsx`)
 - **Smooth scrolling** with Lenis, paused during the intro and while modals or the mobile menu are open
 - **Cursor follower** for mouse users; elements with `data-cursor="Label"` show a label in the ring
@@ -33,6 +33,13 @@ npm run lint     # type-check
 - **Closing CTA band** with counter-scrolling text and a spinning badge on every page except Contact
 
 All animation respects the OS **reduce motion** setting: Framer Motion via `MotionConfig`, and Lenis and the cursor switch off entirely.
+
+## Brand
+
+- **Logo:** the owl mark and wordmark are vector paths traced from the official logo (`lib/brand.ts`), rendered by `components/Brand.tsx`. They stay sharp at any size and power the navbar, footer, preloader and favicon (`app/icon.svg`).
+- **Palette:** navy `#061723` (ink), steel grey `#8A969A` (mist), light grey `#E4E8E6` (bone), ember orange `#F47615` (ember) and a steel blue `#4F86B0` (steel) taken from the reveal film's light rays. Tokens live in `tailwind.config.ts`.
+- **Brand film:** `public/brand/alphastrix-reveal.mp4` (web-optimised, 1.7 MB) plays muted on the home page as the frame grows to full screen; "Play with sound" restarts it with audio. Poster frame: `public/brand/alphastrix-reveal-poster.jpg`.
+- **Social share image:** `app/opengraph-image.jpg` and `app/twitter-image.jpg`.
 
 ## Editing content
 

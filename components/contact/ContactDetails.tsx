@@ -51,7 +51,7 @@ export default function ContactDetails() {
               className="bg-ink-900"
             >
               {c.href ? (
-                <a href={c.href} className="block h-full p-8 transition-colors hover:bg-ink-800 hover:text-acid">
+                <a href={c.href} className="block h-full p-8 transition-colors hover:bg-ink-800 hover:text-ember">
                   {inner}
                 </a>
               ) : (

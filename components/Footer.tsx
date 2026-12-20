@@ -25,7 +25,7 @@ export default function Footer() {
             <p className="mt-4 max-w-xs text-mist">
               Growth-focused marketing, design and development. Based in {site.city}.
             </p>
-            <a href={`mailto:${site.email}`} className="mt-6 inline-block text-bone transition-colors hover:text-acid">
+            <a href={`mailto:${site.email}`} className="mt-6 inline-block text-bone transition-colors hover:text-ember">
               {site.email}
             </a>
           </div>
@@ -34,7 +34,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {nav.map((n) => (
                 <li key={n.href}>
-                  <Link href={n.href} className="transition-colors hover:text-acid">
+                  <Link href={n.href} className="transition-colors hover:text-ember">
                     {n.label}
                   </Link>
                 </li>
@@ -46,7 +46,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {services.map((s) => (
                 <li key={s.slug}>
-                  <Link href={`/services#${s.slug}`} className="transition-colors hover:text-acid">
+                  <Link href={`/services#${s.slug}`} className="transition-colors hover:text-ember">
                     {s.title}
                   </Link>
                 </li>
@@ -58,7 +58,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {site.socials.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-acid">
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-ember">
                     {s.label}
                   </a>
                 </li>

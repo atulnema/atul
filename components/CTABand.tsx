@@ -31,7 +31,7 @@ export default function CTABand() {
           <Link
             href="/contact"
             data-cursor="Let's go"
-            className="group relative grid h-48 w-48 place-items-center rounded-full bg-acid text-ink md:h-64 md:w-64"
+            className="group relative grid h-48 w-48 place-items-center rounded-full bg-ember text-ink md:h-64 md:w-64"
           >
             <span className="absolute inset-0 animate-[spin_14s_linear_infinite]">
               <svg viewBox="0 0 200 200" className="h-full w-full">

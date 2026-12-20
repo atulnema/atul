@@ -33,12 +33,12 @@ export default function Article({ post }: { post: Post }) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease, delay: D }}
             >
-              <Link href="/insights" className="group inline-flex items-center gap-2 text-sm text-mist transition-colors hover:text-acid">
+              <Link href="/insights" className="group inline-flex items-center gap-2 text-sm text-mist transition-colors hover:text-ember">
                 <Arrow className="h-3.5 w-3.5 rotate-180 transition-transform group-hover:-translate-x-1" />
                 All insights
               </Link>
               <p className="mt-8 flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.2em] text-mist">
-                <span className="rounded-full bg-acid px-3 py-1 font-medium text-ink">{post.category}</span>
+                <span className="rounded-full bg-ember px-3 py-1 font-medium text-ink">{post.category}</span>
                 {post.date} · {post.readTime}
               </p>
             </motion.div>
@@ -73,12 +73,12 @@ export default function Article({ post }: { post: Post }) {
             <div className="sticky top-32">
               <p className="mb-4 text-xs uppercase tracking-[0.2em] text-mist">Reading</p>
               <div className="h-40 w-px bg-bone/10">
-                <motion.div style={{ scaleY: progress }} className="h-full w-px origin-top bg-gradient-to-b from-acid to-iris" />
+                <motion.div style={{ scaleY: progress }} className="h-full w-px origin-top bg-gradient-to-b from-ember to-steel" />
               </div>
               <ul className="mt-6 space-y-3 text-sm text-mist">
                 {post.sections.map((s, i) => (
                   <li key={s.heading}>
-                    <a href={`#section-${i}`} className="transition-colors hover:text-acid">
+                    <a href={`#section-${i}`} className="transition-colors hover:text-ember">
                       {s.heading}
                     </a>
                   </li>
@@ -99,7 +99,7 @@ export default function Article({ post }: { post: Post }) {
                 className="scroll-mt-28 pb-12"
               >
                 <h2 className="flex items-baseline gap-4 text-3xl font-semibold tracking-tight md:text-4xl">
-                  <span className="font-serif text-xl font-normal italic text-acid">0{i + 1}</span>
+                  <span className="font-serif text-xl font-normal italic text-ember">0{i + 1}</span>
                   {s.heading}
                 </h2>
                 {s.paragraphs.map((p, k) => (
@@ -115,7 +115,7 @@ export default function Article({ post }: { post: Post }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, ease }}
-              className="mt-6 rounded-3xl border border-acid/30 bg-gradient-to-br from-acid/[0.08] to-transparent p-8"
+              className="mt-6 rounded-3xl border border-ember/30 bg-gradient-to-br from-ember/[0.08] to-transparent p-8"
             >
               <p className="text-2xl font-semibold tracking-tight">Want help putting this into practice?</p>
               <p className="mt-3 text-mist">
@@ -131,7 +131,7 @@ export default function Article({ post }: { post: Post }) {
 
       <section className="mx-auto max-w-7xl border-t border-bone/10 px-5 py-24 md:px-8">
         <h2 className="mb-10 text-4xl font-semibold tracking-tight md:text-5xl">
-          Keep <span className="font-serif font-normal italic text-acid">reading</span>
+          Keep <span className="font-serif font-normal italic text-ember">reading</span>
         </h2>
         <div className="grid gap-4 md:grid-cols-3">
           {related.map((p, i) => (

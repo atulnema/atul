@@ -42,7 +42,7 @@ function Card({ item, index, onOpen }: { item: CaseStudy; index: number; onOpen:
             <motion.h3 layoutId={`case-title-${item.slug}`} className="text-3xl font-semibold tracking-tight md:text-4xl">
               {item.client}
             </motion.h3>
-            <p className="mt-2 font-serif text-2xl italic text-acid">{item.result}</p>
+            <p className="mt-2 font-serif text-2xl italic text-ember">{item.result}</p>
           </div>
           <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-bone text-ink transition-transform duration-500 group-hover:-rotate-45">
             <Arrow className="h-4 w-4" />
@@ -95,7 +95,7 @@ function CaseModal({ item, onClose }: { item: CaseStudy; onClose: () => void }) 
         <button
           onClick={onClose}
           aria-label="Close case study"
-          className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-full bg-ink/70 backdrop-blur transition-colors hover:bg-acid hover:text-ink"
+          className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-full bg-ink/70 backdrop-blur transition-colors hover:bg-ember hover:text-ink"
         >
           <span className="absolute h-px w-4 rotate-45 bg-current" />
           <span className="absolute h-px w-4 -rotate-45 bg-current" />
@@ -117,7 +117,7 @@ function CaseModal({ item, onClose }: { item: CaseStudy; onClose: () => void }) 
                 animate={{ opacity: 1, y: 0, transition: { delay: 0.5 + i * 0.1, duration: 0.6, ease } }}
                 className="rounded-2xl border border-bone/10 bg-ink/50 p-4 md:p-6"
               >
-                <p className="text-2xl font-semibold tracking-tight text-acid md:text-5xl">{m.value}</p>
+                <p className="text-2xl font-semibold tracking-tight text-ember md:text-5xl">{m.value}</p>
                 <p className="mt-2 text-xs text-mist md:text-sm">{m.label}</p>
               </motion.div>
             ))}
@@ -133,7 +133,7 @@ function CaseModal({ item, onClose }: { item: CaseStudy; onClose: () => void }) 
               <ul className="space-y-3">
                 {item.approach.map((a) => (
                   <li key={a} className="flex gap-3 text-lg leading-relaxed text-bone/85">
-                    <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-acid" aria-hidden />
+                    <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-ember" aria-hidden />
                     {a}
                   </li>
                 ))}
@@ -178,7 +178,7 @@ export default function WorkGrid() {
               <motion.span
                 layoutId="work-filter"
                 transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                className="absolute inset-0 rounded-full bg-acid"
+                className="absolute inset-0 rounded-full bg-ember"
               />
             )}
             <span className="relative">{f}</span>

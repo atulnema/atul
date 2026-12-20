@@ -12,7 +12,7 @@ export default function Comparison() {
         <RevealText
           lines={[
             "Not your typical",
-            <span key="a" className="font-serif font-normal italic text-acid">agency.</span>,
+            <span key="a" className="font-serif font-normal italic text-ember">agency.</span>,
           ]}
         />
       </h2>
@@ -21,8 +21,8 @@ export default function Comparison() {
         <div className="grid grid-cols-[1fr_1fr] border-b border-bone/10 bg-ink-900 text-xs uppercase tracking-[0.2em] text-mist md:grid-cols-[0.8fr_1fr_1fr]">
           <span className="hidden p-5 md:block md:p-6">&nbsp;</span>
           <span className="p-5 md:p-6">Typical agency</span>
-          <span className="flex items-center gap-2 p-5 text-acid md:p-6">
-            <span className="h-1.5 w-1.5 rounded-full bg-acid" /> Alphastrix
+          <span className="flex items-center gap-2 p-5 text-ember md:p-6">
+            <span className="h-1.5 w-1.5 rounded-full bg-ember" /> Alphastrix
           </span>
         </div>
         {comparison.map((row, i) => (
@@ -46,7 +46,7 @@ export default function Comparison() {
                 whileInView={{ scale: 1, rotate: 0 }}
                 viewport={{ once: true }}
                 transition={{ type: "spring", stiffness: 260, damping: 14, delay: 0.3 + i * 0.08 }}
-                className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-acid text-[11px] font-bold text-ink"
+                className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ember text-[11px] font-bold text-ink"
               >
                 ✓
               </motion.span>

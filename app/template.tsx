@@ -34,14 +34,14 @@ export default function Template({ children }: { children: React.ReactNode }) {
             transition={{ duration: 0.45, ease: curtainEase, delay: 0.1 }}
             className="flex items-center gap-4 text-5xl font-semibold tracking-tightest md:text-7xl"
           >
-            <span className="h-3 w-3 rounded-full bg-acid" />
+            <span className="h-3 w-3 rounded-full bg-ember" />
             {label}
           </motion.span>
           <motion.span
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ duration: 0.5, ease: curtainEase }}
-            className="absolute inset-x-0 bottom-0 h-1 origin-left bg-gradient-to-r from-acid to-iris"
+            className="absolute inset-x-0 bottom-0 h-1 origin-left bg-gradient-to-r from-ember to-steel"
           />
         </motion.div>
       )}

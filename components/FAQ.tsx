@@ -24,7 +24,7 @@ export default function FAQ({
           <SectionLabel>{label}</SectionLabel>
           <h2 className="text-5xl font-semibold leading-[0.95] tracking-tightest md:text-6xl">
             <RevealText
-              lines={[title, <span key="a" className="font-serif font-normal italic text-acid">{accent}</span>]}
+              lines={[title, <span key="a" className="font-serif font-normal italic text-ember">{accent}</span>]}
             />
           </h2>
         </div>
@@ -49,14 +49,14 @@ export default function FAQ({
                   >
                     <span
                       className={`text-xl font-medium tracking-tight transition-colors md:text-2xl ${
-                        isOpen ? "text-acid" : "group-hover:text-bone/70"
+                        isOpen ? "text-ember" : "group-hover:text-bone/70"
                       }`}
                     >
                       {item.q}
                     </span>
                     <span
                       className={`relative grid h-10 w-10 shrink-0 place-items-center rounded-full border transition-colors duration-500 ${
-                        isOpen ? "border-acid bg-acid text-ink" : "border-bone/20"
+                        isOpen ? "border-ember bg-ember text-ink" : "border-bone/20"
                       }`}
                     >
                       <span className="absolute h-px w-4 bg-current" />

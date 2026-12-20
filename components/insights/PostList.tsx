@@ -28,7 +28,7 @@ export default function PostList() {
               <motion.span
                 layoutId="post-filter"
                 transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                className="absolute inset-0 rounded-full bg-acid"
+                className="absolute inset-0 rounded-full bg-ember"
               />
             )}
             <span className="relative">{c}</span>

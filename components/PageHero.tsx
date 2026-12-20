@@ -10,13 +10,13 @@ export default function PageHero({
   eyebrow,
   lines,
   intro,
-  accent = "iris",
+  accent = "steel",
   children,
 }: {
   eyebrow: string;
   lines: React.ReactNode[];
   intro?: string;
-  accent?: "iris" | "acid";
+  accent?: "steel" | "ember";
   children?: React.ReactNode;
 }) {
   const ref = useRef<HTMLElement>(null);
@@ -50,7 +50,7 @@ export default function PageHero({
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.8, ease, delay: D - 0.3 }}
         className={`absolute -right-24 -top-24 h-[30rem] w-[30rem] rounded-full blur-[120px] ${
-          accent === "iris" ? "bg-iris/35" : "bg-acid/20"
+          accent === "steel" ? "bg-steel/35" : "bg-ember/20"
         }`}
       />
 
@@ -65,7 +65,7 @@ export default function PageHero({
             initial={{ width: 0 }}
             animate={{ width: 40 }}
             transition={{ duration: 0.8, ease, delay: D + 0.1 }}
-            className="h-px bg-acid"
+            className="h-px bg-ember"
           />
           {eyebrow}
         </motion.div>

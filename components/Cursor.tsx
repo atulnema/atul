@@ -59,9 +59,9 @@ export default function Cursor() {
         className="absolute left-0 top-0"
       >
         <motion.div
-          animate={{ width: size, height: size, backgroundColor: label ? "#C8FF4D" : "rgba(200,255,77,0)" }}
+          animate={{ width: size, height: size, backgroundColor: label ? "#F47615" : "rgba(244,118,21,0)" }}
           transition={{ type: "spring", stiffness: 300, damping: 24 }}
-          className="grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-acid/70"
+          className="grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-ember/70"
         >
           <AnimatePresence>
             {label && (
@@ -82,7 +82,7 @@ export default function Cursor() {
         animate={{ opacity: visible && !label ? 1 : 0 }}
         className="absolute left-0 top-0"
       >
-        <div className="h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-acid" />
+        <div className="h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ember" />
       </motion.div>
     </div>
   );

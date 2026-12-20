@@ -22,7 +22,7 @@ function Word({
   const opacity = useTransform(progress, range, [0.12, 1]);
   const highlight = highlights.some((w) => children.startsWith(w));
   return (
-    <motion.span style={{ opacity }} className={`mr-[0.25em] inline-block ${highlight ? "font-serif italic text-acid" : ""}`}>
+    <motion.span style={{ opacity }} className={`mr-[0.25em] inline-block ${highlight ? "font-serif italic text-ember" : ""}`}>
       {children}
     </motion.span>
   );

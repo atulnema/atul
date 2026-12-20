@@ -31,7 +31,7 @@ function TiltCard({ v, i }: { v: (typeof values)[number]; i: number }) {
   const glowY = useTransform(my, (v) => `${v * 100}%`);
   const glow = useTransform(
     [glowX, glowY],
-    ([x, y]) => `radial-gradient(320px circle at ${x} ${y}, rgba(124,92,255,0.22), transparent 65%)`,
+    ([x, y]) => `radial-gradient(320px circle at ${x} ${y}, rgba(79,134,176,0.22), transparent 65%)`,
   );
 
   return (
@@ -61,7 +61,7 @@ function TiltCard({ v, i }: { v: (typeof values)[number]; i: number }) {
           style={{ background: glow }}
         />
         <div style={{ transform: "translateZ(40px)" }} className="relative">
-          <span className="grid h-14 w-14 place-items-center rounded-2xl bg-acid/10 text-acid">
+          <span className="grid h-14 w-14 place-items-center rounded-2xl bg-ember/10 text-ember">
             <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               {icons[v.icon]}
             </svg>
@@ -83,7 +83,7 @@ export default function Values() {
           lines={[
             "Four rules we",
             <>
-              never <span className="font-serif font-normal italic text-acid">bend.</span>
+              never <span className="font-serif font-normal italic text-ember">bend.</span>
             </>,
           ]}
         />

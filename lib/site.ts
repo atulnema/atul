@@ -59,7 +59,7 @@ export const services: Service[] = [
       "Rank and traffic reporting",
     ],
     outcome: "More qualified visitors every month, without paying per click.",
-    accent: "#C8FF4D",
+    accent: "#F47615",
   },
   {
     no: "02",
@@ -76,7 +76,7 @@ export const services: Service[] = [
       "Call and direction tracking",
     ],
     outcome: "More calls, more walk-ins and more direction requests from people nearby.",
-    accent: "#7C5CFF",
+    accent: "#4F86B0",
   },
   {
     no: "03",
@@ -93,7 +93,7 @@ export const services: Service[] = [
       "Weekly optimisation and monthly reviews",
     ],
     outcome: "Lower cost per lead and a clear view of what every campaign returns.",
-    accent: "#FF6B4A",
+    accent: "#C9653A",
   },
   {
     no: "04",
@@ -110,7 +110,7 @@ export const services: Service[] = [
       "Training so your team can edit content",
     ],
     outcome: "A site that loads fast, ranks well and actually brings in business.",
-    accent: "#3DD6FF",
+    accent: "#3FA7A0",
   },
   {
     no: "05",
@@ -127,7 +127,7 @@ export const services: Service[] = [
       "Community management",
     ],
     outcome: "A recognisable brand and an audience that turns into customers.",
-    accent: "#FFC94D",
+    accent: "#E8A33D",
   },
   {
     no: "06",
@@ -144,7 +144,7 @@ export const services: Service[] = [
       "Team training sessions",
     ],
     outcome: "Hours saved every week and faster output with your voice intact.",
-    accent: "#FF7AD9",
+    accent: "#9DB4C0",
   },
 ];
 
@@ -208,7 +208,7 @@ export const work: CaseStudy[] = [
       { value: "3.8x", label: "Blended ROAS" },
       { value: "1.4s", label: "Mobile load time" },
     ],
-    gradient: "from-[#7C5CFF] via-[#3B2A99] to-[#0B0B10]",
+    gradient: "from-[#4F86B0] via-[#2A4D6B] to-[#0A1F2E]",
     year: "2026",
   },
   {
@@ -230,7 +230,7 @@ export const work: CaseStudy[] = [
       { value: "38", label: "Page-one keywords" },
       { value: "+180%", label: "Site traffic" },
     ],
-    gradient: "from-[#C8FF4D] via-[#5A7A1A] to-[#0B0B10]",
+    gradient: "from-[#F47615] via-[#7A3A0B] to-[#0A1F2E]",
     year: "2026",
   },
   {
@@ -252,7 +252,7 @@ export const work: CaseStudy[] = [
       { value: "2.1x", label: "Site visits booked" },
       { value: "61%", label: "Qualified lead rate" },
     ],
-    gradient: "from-[#FF6B4A] via-[#7A2A1A] to-[#0B0B10]",
+    gradient: "from-[#C9653A] via-[#6B2F17] to-[#0A1F2E]",
     year: "2025",
   },
   {
@@ -274,7 +274,7 @@ export const work: CaseStudy[] = [
       { value: "+146%", label: "Calls from Google" },
       { value: "4.9★", label: "Average rating" },
     ],
-    gradient: "from-[#3DD6FF] via-[#1A5A7A] to-[#0B0B10]",
+    gradient: "from-[#3FA7A0] via-[#1C524E] to-[#0A1F2E]",
     year: "2026",
   },
   {
@@ -296,7 +296,7 @@ export const work: CaseStudy[] = [
       { value: "320", label: "Trial sign-ups" },
       { value: "9.2%", label: "Engagement rate" },
     ],
-    gradient: "from-[#FFC94D] via-[#7A5A1A] to-[#0B0B10]",
+    gradient: "from-[#E8A33D] via-[#6E4C17] to-[#0A1F2E]",
     year: "2025",
   },
   {
@@ -318,7 +318,7 @@ export const work: CaseStudy[] = [
       { value: "-22%", label: "Portal commission spend" },
       { value: "2.6x", label: "Organic traffic" },
     ],
-    gradient: "from-[#FF7AD9] via-[#7A1A5A] to-[#0B0B10]",
+    gradient: "from-[#9DB4C0] via-[#41596A] to-[#0A1F2E]",
     year: "2026",
   },
 ];
@@ -462,7 +462,7 @@ export const posts: Post[] = [
     category: "Local SEO",
     date: "Dec 12, 2026",
     readTime: "5 min read",
-    gradient: "from-[#7C5CFF] to-[#1C1C26]",
+    gradient: "from-[#4F86B0] to-[#1A3549]",
     sections: [
       {
         heading: "Proximity is fixed, everything else is not",
@@ -495,7 +495,7 @@ export const posts: Post[] = [
     category: "GBP",
     date: "Nov 28, 2026",
     readTime: "4 min read",
-    gradient: "from-[#C8FF4D] to-[#1C1C26]",
+    gradient: "from-[#F47615] to-[#1A3549]",
     sections: [
       {
         heading: "People decide before they reach your website",
@@ -528,7 +528,7 @@ export const posts: Post[] = [
     category: "Web",
     date: "Nov 10, 2026",
     readTime: "6 min read",
-    gradient: "from-[#3DD6FF] to-[#1C1C26]",
+    gradient: "from-[#3FA7A0] to-[#1A3549]",
     sections: [
       {
         heading: "Speed is the first filter",
@@ -561,7 +561,7 @@ export const posts: Post[] = [
     category: "SEO",
     date: "Oct 22, 2026",
     readTime: "5 min read",
-    gradient: "from-[#FFC94D] to-[#1C1C26]",
+    gradient: "from-[#E8A33D] to-[#1A3549]",
     sections: [
       {
         heading: "Parents search earlier than you think",
@@ -594,7 +594,7 @@ export const posts: Post[] = [
     category: "Ads",
     date: "Oct 05, 2026",
     readTime: "4 min read",
-    gradient: "from-[#FF6B4A] to-[#1C1C26]",
+    gradient: "from-[#C9653A] to-[#1A3549]",
     sections: [
       {
         heading: "Start with demand",
@@ -627,7 +627,7 @@ export const posts: Post[] = [
     category: "AI",
     date: "Sep 18, 2026",
     readTime: "5 min read",
-    gradient: "from-[#FF7AD9] to-[#1C1C26]",
+    gradient: "from-[#9DB4C0] to-[#1A3549]",
     sections: [
       {
         heading: "The problem with generic prompts",

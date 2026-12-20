@@ -20,7 +20,7 @@ export function SectionLabel({ children }: { children: React.ReactNode }) {
       transition={{ duration: 0.7, ease }}
       className="mb-6 flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-mist"
     >
-      <span className="h-1.5 w-1.5 rounded-full bg-acid" />
+      <span className="h-1.5 w-1.5 rounded-full bg-ember" />
       {children}
     </motion.div>
   );
@@ -111,7 +111,7 @@ export function PillButton({
     "group relative inline-flex items-center gap-3 overflow-hidden rounded-full px-7 py-4 text-sm font-medium transition-colors duration-500";
   const styles =
     variant === "solid"
-      ? "bg-acid text-ink"
+      ? "bg-ember text-ink"
       : "border border-bone/20 text-bone hover:border-bone/60";
 
   return (
@@ -138,16 +138,4 @@ export function Arrow({ className = "" }: { className?: string }) {
   );
 }
 
-export function Logo({ className = "" }: { className?: string }) {
-  return (
-    <span className={`inline-flex items-center gap-2 font-semibold tracking-tight ${className}`}>
-      <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden>
-        <path d="M16 2 30 30H22L16 17 10 30H2L16 2Z" fill="#C8FF4D" />
-        <path d="M16 2 30 30H22L16 17Z" fill="#7C5CFF" opacity=".85" />
-      </svg>
-      <span>
-        Alphastrix<span className="text-mist"> Digital</span>
-      </span>
-    </span>
-  );
-}
+export { Logo } from "./Brand";

@@ -14,7 +14,7 @@ export default function Engagements() {
             <RevealText
               lines={[
                 "Flexible by",
-                <span key="a" className="font-serif font-normal italic text-acid">design.</span>,
+                <span key="a" className="font-serif font-normal italic text-ember">design.</span>,
               ]}
             />
           </h2>
@@ -35,11 +35,11 @@ export default function Engagements() {
             transition={{ duration: 0.9, ease, delay: i * 0.12 }}
             whileHover={{ y: -8 }}
             className={`relative flex flex-col overflow-hidden rounded-3xl border p-8 md:p-10 ${
-              e.featured ? "border-acid/50 bg-gradient-to-b from-acid/[0.08] to-ink-900" : "border-bone/10 bg-ink-900"
+              e.featured ? "border-ember/50 bg-gradient-to-b from-ember/[0.08] to-ink-900" : "border-bone/10 bg-ink-900"
             }`}
           >
             {e.featured && (
-              <span className="absolute right-6 top-6 rounded-full bg-acid px-3 py-1 text-xs font-medium text-ink">
+              <span className="absolute right-6 top-6 rounded-full bg-ember px-3 py-1 text-xs font-medium text-ink">
                 {e.tagline}
               </span>
             )}
@@ -49,7 +49,7 @@ export default function Engagements() {
             <ul className="mt-8 flex-1 space-y-3 border-t border-bone/10 pt-8">
               {e.points.map((p) => (
                 <li key={p} className="flex items-center gap-3">
-                  <span className="h-1.5 w-1.5 rounded-full bg-acid" aria-hidden />
+                  <span className="h-1.5 w-1.5 rounded-full bg-ember" aria-hidden />
                   {p}
                 </li>
               ))}

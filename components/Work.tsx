@@ -25,7 +25,7 @@ function Card({ item, index }: { item: (typeof work)[number]; index: number }) {
         <div className="mt-3 flex items-end justify-between gap-4">
           <div>
             <h3 className="text-3xl font-semibold tracking-tight md:text-4xl">{item.client}</h3>
-            <p className="mt-2 font-serif text-2xl italic text-acid">{item.result}</p>
+            <p className="mt-2 font-serif text-2xl italic text-ember">{item.result}</p>
           </div>
           <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-bone text-ink transition-transform duration-500 group-hover:-rotate-45">
             <Arrow className="h-4 w-4" />
@@ -77,7 +77,7 @@ export default function Work() {
               <RevealText
                 lines={[
                   <>
-                    Results that <span className="font-serif font-normal italic text-acid">speak.</span>
+                    Results that <span className="font-serif font-normal italic text-ember">speak.</span>
                   </>,
                 ]}
               />
@@ -85,7 +85,7 @@ export default function Work() {
           </div>
           <div className="hidden w-48 md:block">
             <div className="h-px w-full bg-bone/10">
-              <motion.div style={{ scaleX: progress }} className="h-px origin-left bg-acid" />
+              <motion.div style={{ scaleX: progress }} className="h-px origin-left bg-ember" />
             </div>
             <p className="mt-3 text-right text-xs uppercase tracking-[0.2em] text-mist">Scroll to explore</p>
           </div>
@@ -106,11 +106,11 @@ export default function Work() {
           <Link
             href="/work"
             data-cursor="All work"
-            className="group grid aspect-[4/5] h-[62vh] max-h-[640px] min-h-[380px] max-w-[85vw] shrink-0 place-items-center rounded-3xl border border-dashed border-bone/20 transition-colors hover:border-acid"
+            className="group grid aspect-[4/5] h-[62vh] max-h-[640px] min-h-[380px] max-w-[85vw] shrink-0 place-items-center rounded-3xl border border-dashed border-bone/20 transition-colors hover:border-ember"
           >
             <span className="text-center">
               <span className="block text-4xl font-semibold tracking-tight md:text-5xl">View all</span>
-              <span className="block font-serif text-4xl italic text-acid md:text-5xl">case studies</span>
+              <span className="block font-serif text-4xl italic text-ember md:text-5xl">case studies</span>
             </span>
           </Link>
         </motion.div>

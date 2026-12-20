@@ -49,7 +49,7 @@ export default function PostCard({
             {post.date} · {post.readTime}
           </p>
           <h3
-            className={`mt-4 font-semibold tracking-tight transition-colors group-hover:text-acid ${
+            className={`mt-4 font-semibold tracking-tight transition-colors group-hover:text-ember ${
               featured ? "text-3xl md:text-5xl" : "text-2xl"
             }`}
           >
@@ -58,7 +58,7 @@ export default function PostCard({
           <p className="mt-4 flex-1 leading-relaxed text-mist">{post.excerpt}</p>
           <span className="mt-8 inline-flex items-center gap-3 text-sm font-medium">
             Read article
-            <span className="grid h-8 w-8 place-items-center rounded-full border border-bone/20 transition-all duration-500 group-hover:-rotate-45 group-hover:border-acid group-hover:bg-acid group-hover:text-ink">
+            <span className="grid h-8 w-8 place-items-center rounded-full border border-bone/20 transition-all duration-500 group-hover:-rotate-45 group-hover:border-ember group-hover:bg-ember group-hover:text-ink">
               <Arrow className="h-3 w-3" />
             </span>
           </span>

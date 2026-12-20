@@ -14,7 +14,7 @@ export default function LatestInsights() {
             <RevealText
               lines={[
                 "Fresh from",
-                <span key="a" className="font-serif font-normal italic text-acid">the journal.</span>,
+                <span key="a" className="font-serif font-normal italic text-ember">the journal.</span>,
               ]}
             />
           </h2>

@@ -21,7 +21,7 @@ export default function AboutPage() {
         lines={[
           "Small studio.",
           <>
-            <span className="font-serif font-normal italic text-acid">Serious</span> growth.
+            <span className="font-serif font-normal italic text-ember">Serious</span> growth.
           </>,
         ]}
         intro="We started in Jabalpur with a simple idea: marketing should be measured by the business it brings in, not by how busy it looks. Five years on, that idea still runs everything we do."

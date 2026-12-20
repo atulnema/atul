@@ -18,11 +18,11 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="Services"
-        accent="acid"
+        accent="ember"
         lines={[
           "Six ways we",
           <>
-            grow your <span className="font-serif font-normal italic text-acid">business.</span>
+            grow your <span className="font-serif font-normal italic text-ember">business.</span>
           </>,
         ]}
         intro="Pick one service or combine them into a single growth plan. Either way, you get senior specialists, clear targets and reporting that ties every rupee to a result."

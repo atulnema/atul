@@ -16,7 +16,7 @@ export default function InsightsPage() {
         lines={[
           "Notes from",
           <>
-            the <span className="font-serif font-normal italic text-acid">front line.</span>
+            the <span className="font-serif font-normal italic text-ember">front line.</span>
           </>,
         ]}
         intro="Straightforward advice on search, ads, websites and AI, written from what we see working for clients every week. No fluff, no recycled listicles."

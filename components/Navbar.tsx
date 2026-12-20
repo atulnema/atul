@@ -81,7 +81,7 @@ export default function Navbar() {
                   </span>
                   <span
                     className={`absolute inset-x-4 top-full block transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full ${
-                      active ? "text-ink" : "text-acid"
+                      active ? "text-ink" : "text-ember"
                     }`}
                   >
                     {item.label}
@@ -95,7 +95,7 @@ export default function Navbar() {
             <Magnetic className="hidden lg:inline-block">
               <Link
                 href="/contact"
-                className="rounded-full bg-acid px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-bone"
+                className="rounded-full bg-ember px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-bone"
               >
                 Start a project
               </Link>
@@ -143,7 +143,7 @@ export default function Navbar() {
                         href={item.href}
                         onClick={() => setOpen(false)}
                         className={`flex items-baseline gap-3 text-5xl font-semibold tracking-tightest ${
-                          active ? "text-acid" : ""
+                          active ? "text-ember" : ""
                         }`}
                       >
                         <span className="font-serif text-base font-normal italic text-mist">0{i + 1}</span>

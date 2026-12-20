@@ -18,7 +18,7 @@ export default function WorkPage() {
         lines={[
           "Results you",
           <>
-            can <span className="font-serif font-normal italic text-acid">measure.</span>
+            can <span className="font-serif font-normal italic text-ember">measure.</span>
           </>,
         ]}
         intro="A look at recent projects across healthcare, education, real estate, retail and more. Filter by industry and open any card for the full story."

@@ -2,7 +2,7 @@
 // skip the long intro delay and use the shorter page-transition timing instead.
 
 /** Seconds the preloader runs before the first page is revealed. */
-export const INTRO_DURATION = 1.8;
+export const INTRO_DURATION = 2.1;
 /** Seconds the page-transition curtain takes to clear on client navigation. */
 export const TRANSITION_DURATION = 0.55;
 

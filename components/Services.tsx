@@ -17,7 +17,7 @@ export default function Services() {
               lines={[
                 "Everything you need",
                 <>
-                  to <span className="font-serif font-normal italic text-acid">win online.</span>
+                  to <span className="font-serif font-normal italic text-ember">win online.</span>
                 </>,
               ]}
             />
@@ -62,7 +62,7 @@ export default function Services() {
               />
               <div className="relative flex items-start justify-between">
                 <span className="font-serif text-xl italic text-mist">{s.no}</span>
-                <span className="grid h-11 w-11 place-items-center rounded-full border border-bone/15 transition-all duration-500 group-hover:rotate-[-45deg] group-hover:border-acid group-hover:bg-acid group-hover:text-ink">
+                <span className="grid h-11 w-11 place-items-center rounded-full border border-bone/15 transition-all duration-500 group-hover:rotate-[-45deg] group-hover:border-ember group-hover:bg-ember group-hover:text-ink">
                   <Arrow className="h-4 w-4" />
                 </span>
               </div>

@@ -6,15 +6,15 @@ const config: Config = {
     extend: {
       colors: {
         ink: {
-          DEFAULT: "#07070A",
-          900: "#0B0B10",
-          800: "#121219",
-          700: "#1C1C26",
+          DEFAULT: "#061723",
+          900: "#0A1F2E",
+          800: "#10293B",
+          700: "#1A3549",
         },
-        bone: "#F2EFE9",
-        mist: "#9A98A6",
-        acid: "#C8FF4D",
-        iris: "#7C5CFF",
+        bone: "#E4E8E6",
+        mist: "#8A969A",
+        ember: "#F47615",
+        steel: "#4F86B0",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],

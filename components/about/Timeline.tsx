@@ -17,7 +17,7 @@ export default function Timeline() {
         <RevealText
           lines={[
             <>
-              From one laptop to a <span className="font-serif font-normal italic text-acid">studio.</span>
+              From one laptop to a <span className="font-serif font-normal italic text-ember">studio.</span>
             </>,
           ]}
         />
@@ -27,7 +27,7 @@ export default function Timeline() {
         <div className="absolute left-0 right-0 top-[11px] hidden h-px bg-bone/10 md:block" aria-hidden />
         <motion.div
           style={{ scaleX }}
-          className="absolute left-0 right-0 top-[11px] hidden h-px origin-left bg-gradient-to-r from-acid to-iris md:block"
+          className="absolute left-0 right-0 top-[11px] hidden h-px origin-left bg-gradient-to-r from-ember to-steel md:block"
           aria-hidden
         />
         <div className="grid gap-12 md:grid-cols-4 md:gap-8">
@@ -45,7 +45,7 @@ export default function Timeline() {
                 whileInView={{ scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ type: "spring", stiffness: 300, damping: 15, delay: 0.2 + i * 0.15 }}
-                className="absolute -left-[6px] top-1.5 h-3 w-3 rounded-full bg-acid ring-4 ring-ink md:left-0 md:top-1 md:h-[15px] md:w-[15px]"
+                className="absolute -left-[6px] top-1.5 h-3 w-3 rounded-full bg-ember ring-4 ring-ink md:left-0 md:top-1 md:h-[15px] md:w-[15px]"
               />
               <p className="font-serif text-6xl italic text-bone/90 md:mt-10">{m.year}</p>
               <h3 className="mt-4 text-xl font-semibold tracking-tight">{m.title}</h3>
