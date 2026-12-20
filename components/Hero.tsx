@@ -9,15 +9,14 @@ import {
   useTransform,
 } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { INTRO_DURATION } from "./Preloader";
+import { heroDelay } from "@/lib/intro";
 import { PillButton, ease } from "./ui";
 
 const words = ["grow.", "convert.", "lead.", "scale."];
-const D = INTRO_DURATION + 0.35;
-
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
   const [index, setIndex] = useState(0);
+  const [D] = useState(heroDelay);
 
   // Pointer parallax for the glowing orbs
   const mx = useMotionValue(0);
@@ -83,7 +82,7 @@ export default function Hero() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-acid opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-acid" />
           </span>
-          Now booking projects for Q4
+          Now booking projects for 2027
         </motion.div>
 
         <h1 className="text-[15vw] font-semibold leading-[0.92] tracking-tightest sm:text-[11vw] lg:text-[8.5rem]">
@@ -134,8 +133,8 @@ export default function Hero() {
             transition={{ duration: 0.9, ease, delay: D + 0.6 }}
             className="max-w-md text-lg leading-relaxed text-mist"
           >
-            Alphastrix Digital is a growth studio for ambitious businesses. SEO, performance
-            marketing, design and development — strategy and execution under one roof.
+            Alphastrix Digital is a growth studio from Jabalpur for ambitious businesses. SEO,
+            performance marketing, design and AI, with strategy and execution under one roof.
           </motion.p>
 
           <motion.div
@@ -144,8 +143,8 @@ export default function Hero() {
             transition={{ duration: 0.9, ease, delay: D + 0.75 }}
             className="flex flex-wrap items-center gap-3"
           >
-            <PillButton href="#contact">Book a strategy call</PillButton>
-            <PillButton href="#work" variant="ghost">
+            <PillButton href="/contact">Book a strategy call</PillButton>
+            <PillButton href="/work" variant="ghost">
               See our work
             </PillButton>
           </motion.div>

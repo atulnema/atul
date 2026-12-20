@@ -2,11 +2,10 @@
 
 import { AnimatePresence, animate, motion, useMotionValue, useTransform } from "framer-motion";
 import { useEffect, useState } from "react";
+import { INTRO_DURATION, markIntroDone } from "@/lib/intro";
 import { ease } from "./ui";
 
-/** Seconds the intro takes before the page is revealed. Hero timing keys off this. */
-export const INTRO_DURATION = 1.8;
-
+/** Runs once per visit: it lives in the root layout, which persists across page navigations. */
 export default function Preloader() {
   const [done, setDone] = useState(false);
   const count = useMotionValue(0);
@@ -17,7 +16,10 @@ export default function Preloader() {
     const controls = animate(count, 100, {
       duration: INTRO_DURATION - 0.3,
       ease: [0.65, 0, 0.35, 1],
-      onComplete: () => setDone(true),
+      onComplete: () => {
+        markIntroDone();
+        setDone(true);
+      },
     });
     return () => {
       controls.stop();

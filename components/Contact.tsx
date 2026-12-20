@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 import { Arrow, Magnetic, RevealText, SectionLabel, ease } from "./ui";
 
 const budgets = ["< ₹50k", "₹50k–2L", "₹2L–5L", "₹5L+"];
-const interests = ["SEO", "Ads", "Website", "Branding", "Social"];
+const interests = ["SEO", "Local SEO", "Ads", "Website", "Branding", "Social", "AI"];
 
 export default function Contact() {
   const [budget, setBudget] = useState(budgets[1]);
@@ -26,7 +26,7 @@ export default function Contact() {
       String(f.get("message") || ""),
     ].join("\n");
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
-      `New project enquiry — ${f.get("name")}`,
+      `New project enquiry from ${f.get("name")}`,
     )}&body=${encodeURIComponent(body)}`;
   }
 
@@ -38,12 +38,12 @@ export default function Contact() {
     "w-full border-b border-bone/15 bg-transparent py-4 text-lg outline-none transition-colors placeholder:text-bone/30 focus:border-acid";
 
   return (
-    <section id="contact" className="relative scroll-mt-24 overflow-hidden px-5 py-32 md:px-8">
+    <section id="contact" className="relative scroll-mt-24 overflow-hidden px-5 pb-32 pt-40 md:px-8 md:pt-52">
       <div aria-hidden className="absolute left-1/2 top-1/3 h-[40rem] w-[40rem] -translate-x-1/2 rounded-full bg-iris/20 blur-[140px]" />
       <div className="relative mx-auto grid max-w-[76rem] gap-16 lg:grid-cols-[1fr_1fr]">
         <div>
           <SectionLabel>Let&rsquo;s talk</SectionLabel>
-          <h2 className="text-6xl font-semibold leading-[0.9] tracking-tightest md:text-8xl">
+          <h1 className="text-6xl font-semibold leading-[0.9] tracking-tightest md:text-8xl">
             <RevealText
               lines={[
                 "Ready to",
@@ -52,10 +52,10 @@ export default function Contact() {
                 </>,
               ]}
             />
-          </h2>
+          </h1>
           <p className="mt-8 max-w-md text-lg text-mist">
             Tell us where you are and where you want to be. We reply within one business day with
-            honest thoughts — even if we are not the right fit.
+            honest thoughts, even if we are not the right fit.
           </p>
           <Magnetic className="mt-10">
             <a href={`mailto:${site.email}`} className="group inline-flex items-center gap-3 text-2xl font-medium md:text-3xl">

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useMotionValue, useSpring, type Variants } from "framer-motion";
+import Link from "next/link";
 import { useRef } from "react";
 
 export const ease = [0.22, 1, 0.36, 1] as const;
@@ -115,7 +116,7 @@ export function PillButton({
 
   return (
     <Magnetic>
-      <a href={href} className={`${base} ${styles}`}>
+      <Link href={href} className={`${base} ${styles}`}>
         {variant === "solid" && (
           <span className="absolute inset-0 translate-y-full rounded-full bg-bone transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0" />
         )}
@@ -124,7 +125,7 @@ export function PillButton({
           <Arrow className="h-3 w-3 transition-transform duration-500 group-hover:translate-x-5" />
           <Arrow className="absolute h-3 w-3 -translate-x-5 transition-transform duration-500 group-hover:translate-x-0" />
         </span>
-      </a>
+      </Link>
     </Magnetic>
   );
 }

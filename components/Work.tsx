@@ -1,14 +1,16 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
+import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
 import { work } from "@/lib/site";
 import { Arrow, RevealText, SectionLabel, ease } from "./ui";
 
 function Card({ item, index }: { item: (typeof work)[number]; index: number }) {
   return (
-    <a
-      href="#contact"
+    <Link
+      href="/work"
+      data-cursor="View"
       className="group relative block aspect-[4/5] h-[62vh] max-h-[640px] min-h-[380px] max-w-[85vw] shrink-0 overflow-hidden rounded-3xl border border-bone/10"
     >
       <div
@@ -19,7 +21,7 @@ function Card({ item, index }: { item: (typeof work)[number]; index: number }) {
         0{index + 1}
       </span>
       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/60 to-transparent p-6 pt-24 md:p-8 md:pt-32">
-        <p className="text-xs uppercase tracking-[0.2em] text-bone/60">{item.category}</p>
+        <p className="text-xs uppercase tracking-[0.2em] text-bone/60">{item.industry} · {item.services.join(" + ")}</p>
         <div className="mt-3 flex items-end justify-between gap-4">
           <div>
             <h3 className="text-3xl font-semibold tracking-tight md:text-4xl">{item.client}</h3>
@@ -30,7 +32,7 @@ function Card({ item, index }: { item: (typeof work)[number]; index: number }) {
           </span>
         </div>
       </div>
-    </a>
+    </Link>
   );
 }
 
@@ -101,6 +103,16 @@ export default function Work() {
           {work.map((w, i) => (
             <Card key={w.client} item={w} index={i} />
           ))}
+          <Link
+            href="/work"
+            data-cursor="All work"
+            className="group grid aspect-[4/5] h-[62vh] max-h-[640px] min-h-[380px] max-w-[85vw] shrink-0 place-items-center rounded-3xl border border-dashed border-bone/20 transition-colors hover:border-acid"
+          >
+            <span className="text-center">
+              <span className="block text-4xl font-semibold tracking-tight md:text-5xl">View all</span>
+              <span className="block font-serif text-4xl italic text-acid md:text-5xl">case studies</span>
+            </span>
+          </Link>
         </motion.div>
       </div>
     </section>
