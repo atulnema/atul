@@ -24,7 +24,7 @@ export default function Testimonials() {
     >
       <SectionLabel>Kind words</SectionLabel>
       <div className="relative min-h-[22rem] md:min-h-[20rem]">
-        <span aria-hidden className="absolute -left-2 -top-10 font-serif text-[10rem] leading-none text-acid/20 md:-left-6">
+        <span aria-hidden className="absolute -left-2 -top-10 font-serif text-[10rem] leading-none text-ember/20 md:-left-6">
           &ldquo;
         </span>
         <AnimatePresence mode="wait">
@@ -58,7 +58,7 @@ export default function Testimonials() {
               }}
               className="mt-10 flex items-center gap-4"
             >
-              <span className="grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-acid to-iris font-semibold text-ink">
+              <span className="grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-ember to-steel font-semibold text-ink">
                 {t.name.charAt(0)}
               </span>
               <span>
@@ -83,7 +83,7 @@ export default function Testimonials() {
             {n === i && (
               <motion.span
                 key={`${i}-${paused}`}
-                className="absolute inset-y-0 left-0 bg-acid"
+                className="absolute inset-y-0 left-0 bg-ember"
                 initial={{ width: paused ? "100%" : "0%" }}
                 animate={{ width: "100%" }}
                 transition={{ duration: paused ? 0 : 6, ease: "linear" }}

@@ -20,7 +20,7 @@ function Step({
 }) {
   const start = i / total;
   const opacity = useTransform(progress, [start - 0.1, start + 0.05], [0.25, 1]);
-  const dot = useTransform(progress, [start - 0.02, start + 0.04], ["#1C1C26", "#C8FF4D"]);
+  const dot = useTransform(progress, [start - 0.02, start + 0.04], ["#1A3549", "#F47615"]);
   return (
     <motion.div style={{ opacity }} className="relative pb-20 pl-12 last:pb-0 md:pl-16">
       <motion.span
@@ -49,7 +49,7 @@ export default function Process() {
               lines={[
                 "A process",
                 <>
-                  built for <span className="font-serif font-normal italic text-acid">momentum.</span>
+                  built for <span className="font-serif font-normal italic text-ember">momentum.</span>
                 </>,
               ]}
             />
@@ -64,7 +64,7 @@ export default function Process() {
           <div className="absolute bottom-0 left-0 top-2 w-px bg-bone/10" aria-hidden />
           <motion.div
             style={{ scaleY: line }}
-            className="absolute bottom-0 left-0 top-2 w-px origin-top bg-gradient-to-b from-acid to-iris"
+            className="absolute bottom-0 left-0 top-2 w-px origin-top bg-gradient-to-b from-ember to-steel"
             aria-hidden
           />
           {process.map((p, i) => (

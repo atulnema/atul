@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useMotionValue, useSpring, type Variants } from "framer-motion";
+import Link from "next/link";
 import { useRef } from "react";
 
 export const ease = [0.22, 1, 0.36, 1] as const;
@@ -19,7 +20,7 @@ export function SectionLabel({ children }: { children: React.ReactNode }) {
       transition={{ duration: 0.7, ease }}
       className="mb-6 flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-mist"
     >
-      <span className="h-1.5 w-1.5 rounded-full bg-acid" />
+      <span className="h-1.5 w-1.5 rounded-full bg-ember" />
       {children}
     </motion.div>
   );
@@ -110,12 +111,12 @@ export function PillButton({
     "group relative inline-flex items-center gap-3 overflow-hidden rounded-full px-7 py-4 text-sm font-medium transition-colors duration-500";
   const styles =
     variant === "solid"
-      ? "bg-acid text-ink"
+      ? "bg-ember text-ink"
       : "border border-bone/20 text-bone hover:border-bone/60";
 
   return (
     <Magnetic>
-      <a href={href} className={`${base} ${styles}`}>
+      <Link href={href} className={`${base} ${styles}`}>
         {variant === "solid" && (
           <span className="absolute inset-0 translate-y-full rounded-full bg-bone transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0" />
         )}
@@ -124,7 +125,7 @@ export function PillButton({
           <Arrow className="h-3 w-3 transition-transform duration-500 group-hover:translate-x-5" />
           <Arrow className="absolute h-3 w-3 -translate-x-5 transition-transform duration-500 group-hover:translate-x-0" />
         </span>
-      </a>
+      </Link>
     </Magnetic>
   );
 }
@@ -137,16 +138,4 @@ export function Arrow({ className = "" }: { className?: string }) {
   );
 }
 
-export function Logo({ className = "" }: { className?: string }) {
-  return (
-    <span className={`inline-flex items-center gap-2 font-semibold tracking-tight ${className}`}>
-      <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden>
-        <path d="M16 2 30 30H22L16 17 10 30H2L16 2Z" fill="#C8FF4D" />
-        <path d="M16 2 30 30H22L16 17Z" fill="#7C5CFF" opacity=".85" />
-      </svg>
-      <span>
-        Alphastrix<span className="text-mist"> Digital</span>
-      </span>
-    </span>
-  );
-}
+export { Logo } from "./Brand";

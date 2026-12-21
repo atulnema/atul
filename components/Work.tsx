@@ -1,14 +1,16 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
+import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
 import { work } from "@/lib/site";
 import { Arrow, RevealText, SectionLabel, ease } from "./ui";
 
 function Card({ item, index }: { item: (typeof work)[number]; index: number }) {
   return (
-    <a
-      href="#contact"
+    <Link
+      href="/work"
+      data-cursor="View"
       className="group relative block aspect-[4/5] h-[62vh] max-h-[640px] min-h-[380px] max-w-[85vw] shrink-0 overflow-hidden rounded-3xl border border-bone/10"
     >
       <div
@@ -19,18 +21,18 @@ function Card({ item, index }: { item: (typeof work)[number]; index: number }) {
         0{index + 1}
       </span>
       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/60 to-transparent p-6 pt-24 md:p-8 md:pt-32">
-        <p className="text-xs uppercase tracking-[0.2em] text-bone/60">{item.category}</p>
+        <p className="text-xs uppercase tracking-[0.2em] text-bone/60">{item.industry} · {item.services.join(" + ")}</p>
         <div className="mt-3 flex items-end justify-between gap-4">
           <div>
             <h3 className="text-3xl font-semibold tracking-tight md:text-4xl">{item.client}</h3>
-            <p className="mt-2 font-serif text-2xl italic text-acid">{item.result}</p>
+            <p className="mt-2 font-serif text-2xl italic text-ember">{item.result}</p>
           </div>
           <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-bone text-ink transition-transform duration-500 group-hover:-rotate-45">
             <Arrow className="h-4 w-4" />
           </span>
         </div>
       </div>
-    </a>
+    </Link>
   );
 }
 
@@ -75,7 +77,7 @@ export default function Work() {
               <RevealText
                 lines={[
                   <>
-                    Results that <span className="font-serif font-normal italic text-acid">speak.</span>
+                    Results that <span className="font-serif font-normal italic text-ember">speak.</span>
                   </>,
                 ]}
               />
@@ -83,7 +85,7 @@ export default function Work() {
           </div>
           <div className="hidden w-48 md:block">
             <div className="h-px w-full bg-bone/10">
-              <motion.div style={{ scaleX: progress }} className="h-px origin-left bg-acid" />
+              <motion.div style={{ scaleX: progress }} className="h-px origin-left bg-ember" />
             </div>
             <p className="mt-3 text-right text-xs uppercase tracking-[0.2em] text-mist">Scroll to explore</p>
           </div>
@@ -101,6 +103,16 @@ export default function Work() {
           {work.map((w, i) => (
             <Card key={w.client} item={w} index={i} />
           ))}
+          <Link
+            href="/work"
+            data-cursor="All work"
+            className="group grid aspect-[4/5] h-[62vh] max-h-[640px] min-h-[380px] max-w-[85vw] shrink-0 place-items-center rounded-3xl border border-dashed border-bone/20 transition-colors hover:border-ember"
+          >
+            <span className="text-center">
+              <span className="block text-4xl font-semibold tracking-tight md:text-5xl">View all</span>
+              <span className="block font-serif text-4xl italic text-ember md:text-5xl">case studies</span>
+            </span>
+          </Link>
         </motion.div>
       </div>
     </section>

@@ -35,7 +35,7 @@ export default function Stats() {
           >
             <div className="text-5xl font-semibold tabular-nums tracking-tightest md:text-7xl">
               <Counter value={s.value} decimals={s.decimals} />
-              <span className="text-acid">{s.suffix}</span>
+              <span className="text-ember">{s.suffix}</span>
             </div>
             <p className="mt-3 text-sm text-mist">{s.label}</p>
           </motion.div>
