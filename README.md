@@ -45,7 +45,7 @@ All animation respects the OS **reduce motion** setting: Framer Motion via `Moti
 
 All copy lives in `lib/site.ts`: nav, services, process, stats, case studies, testimonials, values, timeline, FAQs, engagement models and blog posts.
 
-> **Before launch:** the stats, case studies and testimonials are placeholders. Swap them for real client results.
+> **Placeholders:** the case studies and testimonials in `lib/site.ts` are samples and are **hidden** on the live site via the `show` switches at the top of that file. Replace them with real client results, then set `show.caseStudies` and `show.testimonials` to `true`. While case studies are hidden, `/work` shows the industries we serve and a "case studies coming soon" panel. The stats are also samples and should be checked before promoting the site.
 
 The contact form has no backend. It opens the visitor's email client with the enquiry filled in. To collect submissions directly, point `onSubmit` in `components/Contact.tsx` at a form service or an API route.
 

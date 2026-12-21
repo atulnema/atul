@@ -2,6 +2,13 @@
 // PLACEHOLDERS: stats, case studies and testimonials are samples. Replace them with real client
 // results before launch.
 
+// Visibility switches. The sample case studies and testimonials below are hidden until real
+// client results replace them: swap in the real content, then set these to true.
+export const show = {
+  caseStudies: false,
+  testimonials: false,
+};
+
 export const site = {
   name: "Alphastrix Digital",
   email: "atulnema10389@gmail.com",

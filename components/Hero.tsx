@@ -10,6 +10,7 @@ import {
 } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { heroDelay } from "@/lib/intro";
+import { show } from "@/lib/site";
 import { PillButton, ease } from "./ui";
 
 const words = ["grow.", "convert.", "lead.", "scale."];
@@ -144,8 +145,8 @@ export default function Hero() {
             className="flex flex-wrap items-center gap-3"
           >
             <PillButton href="/contact">Book a strategy call</PillButton>
-            <PillButton href="/work" variant="ghost">
-              See our work
+            <PillButton href={show.caseStudies ? "/work" : "/services"} variant="ghost">
+              {show.caseStudies ? "See our work" : "Explore services"}
             </PillButton>
           </motion.div>
         </div>

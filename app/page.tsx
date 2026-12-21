@@ -8,6 +8,7 @@ import Stats from "@/components/Stats";
 import Work from "@/components/Work";
 import Testimonials from "@/components/Testimonials";
 import LatestInsights from "@/components/LatestInsights";
+import { show } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -18,9 +19,9 @@ export default function Home() {
       <Manifesto />
       <Services />
       <Stats />
-      <Work />
+      {show.caseStudies && <Work />}
       <Process />
-      <Testimonials />
+      {show.testimonials && <Testimonials />}
       <LatestInsights />
     </>
   );
