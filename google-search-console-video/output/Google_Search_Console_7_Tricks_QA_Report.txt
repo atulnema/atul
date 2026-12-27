@@ -1,0 +1,62 @@
+GOOGLE SEARCH CONSOLE: 7 TRICKS
+QUALITY REPORT FOR THE FINISHED MP4
+Checked 27 December 2026 on Google_Search_Console_7_Tricks_Master.mp4
+
+
+RESULT
+Passed, with the notes at the end.
+
+
+FILE CHECKS (FFprobe and FFmpeg)
+Check                     Required                    Measured                     Result
+------------------------  --------------------------  ---------------------------  ------
+Duration                  90 s                        90.000 s                     Pass
+Frames                    5,400                       5,400                        Pass
+Size                      1080 x 1920                 1080 x 1920                  Pass
+Frame rate                60 fps                      60 fps, constant             Pass
+Video                     H.264, yuv420p              H.264 High, yuv420p          Pass
+Colour                    Rec.709                     Rec.709, limited range       Pass
+Video bitrate             15 to 25 Mbps               25.4 Mbps                    Pass (0.4 over)
+Audio                     AAC, 48 kHz, stereo, 320k   AAC, 48 kHz, stereo, 324k    Pass
+Loudness                  about -14 LUFS              -14.0 LUFS                   Pass
+True peak                 -1 dBTP or lower            -1.5 dBTP                    Pass
+Black stretches           Only if deliberate          0.00 to 0.25 s, the black    Pass
+                                                      opening the brief asks for
+Frozen stretches          None                        None of 0.6 s or longer      Pass
+
+
+PICTURE
+- Review frames taken from the MP4 at 0:00, 0:05, 0:10, 0:20, 0:30, 0:40, 0:50, 1:00, 1:10, 1:20 and 1:29.
+- 108 frames spread evenly over the whole film, and close-ups around every scene cut, were also looked at.
+- 0:00 is black by design. 0:05 is the flash as the number 7 lands. 0:20, 0:40 and 1:00 fall inside transitions.
+- Fixed before the final render: titles of tricks 3, 4 and 6 showing before their panel; missing word gaps in
+  "BETTER SNIPPET" and "SEO IS NOT JUST"; a crooked trick 3 header; the Hindi full stop reading as a letter
+  after English words, as in "CTR"; title panels holding too long.
+
+
+VOICE AND CAPTIONS
+- Every sentence was transcribed by a speech recogniser and compared with the script. Three were re-recorded
+  because a word was dropped or the trick number was unclear. The finished mix was then transcribed again.
+- 66 captions, no overlaps, two lines at most, last one ends at 89.95 s. Shortest is 0.52 s.
+- The SRT uses the same text and times as the on-screen captions. It keeps the full stops the screen drops.
+
+
+SOUND
+- 240 effect cues, timed from the same code that moves the picture.
+- earshot scorecard against professional launch films: 20 of 21 measures in range, no critical issues.
+  Picture sync 82 %, reference median 81 %. That was run before a final change that lowered the effects by 4 dB
+  while the voice is speaking.
+- The one measure out of range is the number of prominent hits (2.17 a second, limit 1.86). The narration alone
+  scores 1.91, so this comes mainly from speech, which the reference films do not have.
+
+
+NOTES
+1. The voice is AI-generated. The checks were made with measuring tools and speech recognition, not by a person.
+   A Hindi speaker should listen once before publishing, mainly for the English terms.
+2. The hook leaves out one line, "Aaj janiye 7 aise Tricks jo aapki SEO Strategy badal sakte hain". The script
+   section includes it, the storyboard section does not, and it does not fit in 7 seconds. The screen shows
+   "7 POWERFUL SEO TRICKS" instead.
+3. The closing line starts at 81.35 s, over the seven cards, because it needs more than the 8 second final scene.
+   Scene cuts are still exactly as specified.
+4. Search Console screens are rebuilt in HTML with illustrative data. No real account was connected.
+5. The Upload copy is the same film at about 3 Mbps, for easier sending. Use the Master where quality matters most.

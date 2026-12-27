@@ -1,0 +1,11 @@
+node_modules
+dist
+output/work
+output/*.mp4
+# rebuilt by scripts/audio/music.py and mix.py
+assets/music/score.wav
+assets/audio/master_mix.wav
+assets/audio/stem_*.wav
+__pycache__
+output/logs/*.log
+.hyperframes

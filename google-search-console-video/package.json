@@ -1,0 +1,27 @@
+{
+  "name": "google-search-console-7-tricks",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "90 second Hindi motion graphics explainer, rendered with HyperFrames",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "stills": "node scripts/stills.mjs",
+    "preview": "npm run build && hyperframes preview",
+    "render": "npm run build && node scripts/render.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "hyperframes": "^0.10.78",
+    "playwright-core": "^1.66.1"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource/mukta": "^6.0.0",
+    "@fontsource/noto-sans-devanagari": "^6.0.0",
+    "@fontsource/roboto": "^6.0.1",
+    "@fontsource/roboto-mono": "^6.0.1",
+    "gsap": "^3.15.1",
+    "three": "^0.188.0"
+  }
+}

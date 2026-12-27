@@ -1,0 +1,72 @@
+GOOGLE SEARCH CONSOLE: 7 TRICKS
+ENVIRONMENT AUDIT AND DEPENDENCY REPORT
+Audited 27 December 2026, before any installation. "Verified" means the tool was run, not just found.
+
+
+WHAT WAS MISSING, IN SHORT
+- No Search Console connection was authenticated, so there are no real screenshots or data. The UI is an HTML
+  rebuild and the numbers are labelled illustrative.
+- No Hindi text-to-speech service was usable. An open-licence voice model was installed for this project.
+- Stock music and effects sites are blocked by this environment's network policy. The score is original and
+  the effects were generated with earshot.
+- No GPU. The 3D scene and the full render ran on the CPU.
+
+
+SYSTEM
+Operating system     Ubuntu 24.04.5 LTS (cloud container)
+Processor / memory   4 cores, Intel Xeon 2.1 GHz / 15 GB RAM
+Free storage         about 60 GB at the start
+Graphics             no GPU; WebGL runs through SwiftShader (software)
+
+
+COMPONENTS
+Component                Version found or used     Status                    Notes
+-----------------------  ------------------------  ------------------------  -----------------------------------------------
+Node.js                  22.24.0                   AVAILABLE                 Verified
+npm / npx                10.9.9                    AVAILABLE                 Verified
+TypeScript               6.0.3                     AVAILABLE                 Global; not needed by this project
+Python                   3.13.18 (3.12 in venv)    AVAILABLE                 Verified
+Git                      2.43.0                    AVAILABLE                 Verified
+FFmpeg / FFprobe         6.1.1                     AVAILABLE                 Verified
+Chromium                 preinstalled              AVAILABLE                 Verified, headless
+Playwright               preinstalled              AVAILABLE                 Used for stills and cue export
+HyperFrames              0.10.78                   MISSING, then INSTALLED   Project only. Primary renderer. Apache-2.0
+GSAP                     3.15.1                    MISSING, then INSTALLED   Project only. GSAP standard licence, free to use
+Three.js                 0.188.0                   MISSING, then INSTALLED   Project only. Real 3D number 7. MIT
+esbuild                  0.28.x                    MISSING, then INSTALLED   Project only. MIT
+React                    -                         OPTIONAL                  Not needed with HyperFrames
+Remotion                 4.0.551 on npm            OPTIONAL                  Not installed. Has its own company licence
+Framer Motion            -                         OPTIONAL                  Not needed
+Vite                     -                         OPTIONAL                  Not needed
+Lottie                   -                         OPTIONAL                  Not needed; all motion is native
+Manrope, Mukta, Noto     Fontsource packages       MISSING, then INSTALLED   Project only. SIL Open Font Licence 1.1
+Sans Devanagari, Roboto
+and Roboto Mono
+Inter                    system font               AVAILABLE                 Not used; Manrope carries the English type
+earshot                  1.0.0                     AVAILABLE                 Sound effects and drum samples; mix analysis
+VoxCPM2 (voice)          openbmb/VoxCPM2           MISSING, then INSTALLED   Isolated Python environment. Apache-2.0
+Supertonic 3 (voice)     tested                    INCOMPATIBLE              Too slow for this script's scene lengths
+Piper / Kokoro           -                         MISSING                   Not needed after VoxCPM2 passed
+Whisper (faster-whisper) medium model              MISSING, then INSTALLED   Word check and caption timing. MIT
+WhisperX                 -                         MISSING                   Not needed; faster-whisper aligns the words
+ElevenLabs               connector                 INCOMPATIBLE              Connector offers no speech generation here
+ElevenLabs API           -                         REQUIRES API KEY          No key present, host blocked. Paid service
+Google Search Console    connector                 REQUIRES USER APPROVAL    Installed but not signed in
+Freesound, Mixkit,       -                         INCOMPATIBLE              Blocked by this environment's network policy
+Pixabay
+
+
+AVAILABLE SKILLS THAT WERE USED
+earshot real-sound (soundtrack method), script-motion-director (motion planning per script beat), and
+after-effects-style-video-playbook (easing and layout rules).
+
+
+INSTALLATION SCOPE
+Nothing was installed system-wide and no paid service was used. Node packages sit in this project's node_modules.
+The voice and transcription models sit in a temporary Python environment outside the project.
+
+
+TO REBUILD ON ANOTHER MACHINE
+Node 22 or later, FFmpeg 6 or later, Python 3.12 or later with numpy, scipy and soundfile.
+Regenerating the voice also needs voxcpm, torch 2.8, faster-whisper and librosa. The finished voice track is
+included, so this is optional.
