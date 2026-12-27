@@ -1,6 +1,7 @@
 """Places every effect on its picture cue, ducks music under the voice, masters to -14 LUFS / -1 dBTP.
 Cue times come from dist/cues.json, exported from the same scene code that draws the picture."""
 import json, subprocess, numpy as np, soundfile as sf
+from scipy.ndimage import uniform_filter1d
 from scipy.signal import butter, sosfilt, sosfiltfilt, resample_poly
 SR=48000; N=SR*90; cues=json.load(open('dist/cues.json'))
 def st(p):
@@ -21,8 +22,8 @@ for c in cues:
     p=c.get('pan',0); sfx[i:i+m]+=x[a:a+m]*db(c.get('g',-12))*np.array([np.cos((p+1)*np.pi/4),np.sin((p+1)*np.pi/4)])*1.414
 # voice
 vo=st('assets/audio/voiceover.wav')[:N]; vo=np.vstack([vo,np.zeros((N-len(vo),2))]); music=st('assets/music/score.wav')[:N]
-env=np.abs(vo).max(1); win=int(.03*SR); env=np.sqrt(np.convolve(env**2,np.ones(win)/win,'same')); act=(env>.02*env.max()/.5*.5).astype(float)
-hold=int(.28*SR); act=np.minimum(1,np.convolve(act,np.ones(hold)/ (hold*.25),'same')); act=np.clip(sosfiltfilt(butter(2,3.2,'low',fs=SR,output='sos'),act),0,1)
+env=np.abs(vo).max(1); win=int(.03*SR); env=np.sqrt(np.maximum(uniform_filter1d(env**2,win,mode='constant'),0)); act=(env>.02*env.max()/.5*.5).astype(float)
+hold=int(.28*SR); act=np.minimum(1,uniform_filter1d(act,hold,mode='constant')*4); act=np.clip(sosfiltfilt(butter(2,3.2,'low',fs=SR,output='sos'),act),0,1)
 duck=db(-7.5*act)[:,None]
 # widen the bed above 180 Hz; low end and voice stay centred
 side=(music[:,0]-music[:,1])/2; mid=(music[:,0]+music[:,1])/2; hs=sosfiltfilt(butter(2,180,'high',fs=SR,output='sos'),side); hm=sosfiltfilt(butter(1,[300,7000],'band',fs=SR,output='sos'),mid)
@@ -30,7 +31,7 @@ dl=lambda x,ms:np.concatenate([np.zeros(int(ms*SR/1000)),x])[:len(x)]
 sd=hs*2.0+.42*(dl(hm,11)-dl(hm,17)*.7); music=np.stack([mid+sd,mid-sd],1)
 # carve a small space for speech in the bed while the voice is on
 pres=filt(music,[900,4200],'band',1); music=(music-pres*.42*act[:,None])*duck
-sfx*=db(-2.5*act)[:,None]
+sfx*=db(-6.5*act)[:,None]
 def lufs(x):
     sf.write('/tmp/_l.wav',x,SR,subtype='FLOAT'); o=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i','/tmp/_l.wav','-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True).stderr.split('Summary:')[1]
     g=lambda k:float(o.split(k)[1].split()[0]); return g('I:'),g('Peak:'),g('LRA:')

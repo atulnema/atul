@@ -8,3 +8,4 @@ assets/audio/master_mix.wav
 assets/audio/stem_*.wav
 __pycache__
 output/logs/*.log
+.hyperframes

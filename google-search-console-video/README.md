@@ -11,7 +11,7 @@ npm run stills -- output/work/stills 5 20 40    # check single frames first
 npm run render         # picture plus sound, into output/
 ```
 
-A full render takes a while on a CPU. For a short test, run `node scripts/render.mjs 17 27` to render only those seconds.
+A full render took about 13 minutes on a 4 core machine without a GPU. For a short test, run `node scripts/render.mjs 17 27` to render only those seconds.
 
 | To change | Edit |
 |---|---|
@@ -35,6 +35,7 @@ npm run build && node scripts/export_cues.mjs                 # effect times fro
 python scripts/audio/music.py <hit> <logo>                    # score; the two times are printed by the cue export
 python scripts/audio/mix.py                                   # mix and master
 node scripts/export_text.mjs                                  # SRT and script file
+node scripts/mux.mjs                                          # put new sound on the picture already rendered
 ```
 
 To use a human voice artist, record one file per sentence, run the same steps and render again.

@@ -1,0 +1,32 @@
+{
+ "size": "1080x1920",
+ "fps": "60/1",
+ "frames": 5400,
+ "video_s": 90.0,
+ "container_s": 90.0,
+ "codec": "h264 High",
+ "pix": "yuv420p",
+ "colour": [
+  "bt709",
+  "bt709",
+  "bt709",
+  "tv"
+ ],
+ "video_mbps": 25.45,
+ "audio": "aac 48000 Hz 2 ch 324 kbps",
+ "audio_s": 90.0,
+ "lufs": -14.0,
+ "true_peak": -1.5,
+ "lra": 1.7,
+ "size_mb": 290.1,
+ "black_or_frozen": [
+  "black_start:0 black_end:0.25"
+ ],
+ "captions": {
+  "count": 66,
+  "overlaps": 0,
+  "max_lines": 2,
+  "shortest_s": 0.52,
+  "last_end": 89.95
+ }
+}
