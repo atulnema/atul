@@ -1,0 +1,5 @@
+// Writes dist/cues.json: every sound cue, taken from the running composition
+import { chromium } from "playwright-core"; import http from "http"; import fs from "fs"; import path from "path";
+const srv = http.createServer((q, r) => { const f = path.join(process.cwd(), decodeURI(q.url.split("?")[0])); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.writeHead(404).end(); r.writeHead(200, { "content-type": { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" }[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(r); }).listen(0);
+const b = await chromium.launch({ executablePath: process.env.CHROMIUM || "/opt/pw-browsers/chromium", args: ["--enable-unsafe-swiftshader"] }); const p = await b.newPage(); p.on("pageerror", (e) => console.log("PAGE ERROR", e.message));
+await p.goto(`http://localhost:${srv.address().port}/index.html`); const s = await p.evaluate(() => ({ c: window.__sound, logo: window.__logoAt, hit: window.__hitAt })); fs.writeFileSync("dist/cues.json", JSON.stringify(s.c, null, 0).replace(/},/g, "},\n")); console.log(s.c.length, "cues; music.py", s.hit, s.logo); await b.close(); srv.close();
