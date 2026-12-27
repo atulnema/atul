@@ -28,7 +28,7 @@ export function buildCaptions(film) {
   const L = add(film, h("div.layer", { style: { zIndex: 70 } }));
   captionList().forEach((c) => {
     const box = add(L, h("div.cap")), inn = add(box, h("div.in"));
-    c.ws.forEach((w, i) => { const sp = h("span.cw", { text: w.w }); inn.append(sp, i < c.ws.length - 1 ? " " : ""); S(sp, w.t0 - 0.02, { color: TERMS.has(bare(w.w)) ? "#28D7FF" : "#ffffff" }); });
+    c.ws.forEach((w, i) => { const sp = h("span.cw", { text: w.w.replace("।", "") }); /* after Latin letters the danda reads as a capital I */ inn.append(sp, i < c.ws.length - 1 ? " " : ""); S(sp, w.t0 - 0.02, { color: TERMS.has(bare(w.w)) ? "#28D7FF" : "#ffffff" }); });
     S(box, Math.max(0, c.t0), { visibility: "visible" }); S(box, c.t1, { visibility: "hidden" });
     A(inn, Math.max(0, c.t0), 0.16, { scale: 0.94, opacity: 0.2 }, { scale: 1, opacity: 1 }, "power3.out");
   });

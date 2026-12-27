@@ -10,7 +10,7 @@ db=lambda d:10**(d/20)
 # effects: peak of the sample lands on the cue
 sfx=np.zeros((N,2)); cache={}; log=[]
 for c in cues:
-    n=c['s']; 
+    n=c['s']; c['g']=c.get('g',-12)-(4 if n[:4] in ('tick','key1','key2','key3','pop','pop2') else 1.5 if n in ('click','card','dock','hit_air') else 0)
     if n not in cache:
         x=st(f'assets/sfx/{n}.wav'); cache[n]=(x/np.abs(x).max(),int(np.argmax(np.abs(x).max(1))))
     x,pk=cache[n]
@@ -24,6 +24,10 @@ vo=st('assets/audio/voiceover.wav')[:N]; vo=np.vstack([vo,np.zeros((N-len(vo),2)
 env=np.abs(vo).max(1); win=int(.03*SR); env=np.sqrt(np.convolve(env**2,np.ones(win)/win,'same')); act=(env>.02*env.max()/.5*.5).astype(float)
 hold=int(.28*SR); act=np.minimum(1,np.convolve(act,np.ones(hold)/ (hold*.25),'same')); act=np.clip(sosfiltfilt(butter(2,3.2,'low',fs=SR,output='sos'),act),0,1)
 duck=db(-7.5*act)[:,None]
+# widen the bed above 180 Hz; low end and voice stay centred
+side=(music[:,0]-music[:,1])/2; mid=(music[:,0]+music[:,1])/2; hs=sosfiltfilt(butter(2,180,'high',fs=SR,output='sos'),side); hm=sosfiltfilt(butter(1,[300,7000],'band',fs=SR,output='sos'),mid)
+dl=lambda x,ms:np.concatenate([np.zeros(int(ms*SR/1000)),x])[:len(x)]
+sd=hs*2.0+.42*(dl(hm,11)-dl(hm,17)*.7); music=np.stack([mid+sd,mid-sd],1)
 # carve a small space for speech in the bed while the voice is on
 pres=filt(music,[900,4200],'band',1); music=(music-pres*.42*act[:,None])*duck
 sfx*=db(-2.5*act)[:,None]

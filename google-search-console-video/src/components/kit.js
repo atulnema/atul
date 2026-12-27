@@ -47,8 +47,8 @@ export function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = (a + 
 export function split(el, mode = "chars") {
   const text = el.textContent; el.textContent = ""; const out = [];
   text.split(" ").forEach((w, i, arr) => {
-    const ws = h("span.w"); if (mode === "chars") [...w].forEach((c) => { const sp = h("span.c", { text: c }); ws.append(sp); out.push(sp); }); else { ws.textContent = w; out.push(ws); }
-    el.append(ws); if (i < arr.length - 1) el.append(" ");
+    const ws = h("span.w"); if (mode === "chars") [...w].forEach((c) => { const sp = h("span.c", { text: c }); ws.append(sp); out.push(sp); }); else { ws.textContent = w; if (i < arr.length - 1) ws.style.marginRight = ".28em"; out.push(ws); }
+    el.append(ws); if (mode === "chars" && i < arr.length - 1) el.append(" ");
   });
   return out;
 }

@@ -8,7 +8,7 @@ import { C } from "../config/theme.js";
 export default function (sc) {
   const t0 = 38, t1 = 49; S(sc, t0 - 0.5, { display: "block" }); S(sc, t1 + 0.45, { display: "none" });
   const tP = cue("s5", "Position"), t8 = cue("s5", "8"), t20 = cue("s5", "20"), tKh = cue("s5", "खोजिए"), tQ = cue("s5", "Quick-Win"), tCo = cue("s5", "Content"), tIn = cue("s5", "Internal"), tBe = cue("s5", "बेहतर"), tKo = cue("s5", "कोशिश");
-  const dock = t20 + 0.12;
+  const dock = t8 + 0.15;
   const T = title(sc, { n: 4, lines: ["POSITION", "8–20"], size: 178, color: C.cyan, dark: true, cover: "rise", treat: "reel", t: t0 + 0.02, dock, ly: 880 });
   const cam = add(sc, h("div.cam", { style: { clipPath: "inset(456px 0 0 0)" } }));
   S(cam, 0, { visibility: "hidden" }); S(cam, t0 + 0.3, { visibility: "visible" });

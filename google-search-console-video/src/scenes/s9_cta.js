@@ -20,7 +20,7 @@ export default function (sc) {
 
   const top = add(cam, h("div.layer")); const big = (t, y, sz, col) => add(top, h("div.kw", { text: t, style: { left: "104px", top: y + "px", fontSize: sz + "px", color: col || "#fff", transformOrigin: "0 50%" } }));
   // "SEO is not just rank tracking" is struck, then answered
-  const a1 = big("SEO IS NOT JUST", 912, 104), a2 = big("RANK TRACKING.", 1024, 104, C.sub); AS(split(a1, "words"), 82.5, 0.07, 0.4, { y: 90, opacity: 0 }, { y: 0, opacity: 1 }, "expo.out"); A(a2, 82.82, 0.4, { x: -900 }, { x: 0 }, "expo.out"); blurMove(a2, 82.82, 0.3, 36, 0, 0.12);
+  const a1 = big("SEO IS NOT JUST", 912, 104), a2 = big("RANK TRACKING.", 1024, 104, C.sub); AS(split(a1, "words"), 82.5, 0.07, 0.4, { y: 90, opacity: 0 }, { y: 0, opacity: 1 }, "expo.out"); A(a2, 82.82, 0.4, { x: -1100 }, { x: 0 }, "expo.out"); blurMove(a2, 82.82, 0.3, 36, 0, 0.12);
   const st = add(top, h("div.abs", { style: { left: "96px", top: "1078px", width: "800px", height: "12px", borderRadius: "6px", background: C.warn, transformOrigin: "0 50%" } })); const tSt = Math.min(tData - 0.55, 83.75); A(st, tSt, 0.3, { scaleX: 0 }, { scaleX: 1 }, "power3.inOut");
   const sw = Math.max(tData - 0.1, tSt + 0.4); [a1, a2, st].forEach((e) => A(e, sw - 0.14, 0.16, null, { opacity: 0, y: -40 }, "power2.in"));
   const b1 = big("IT IS", 890, 76, C.sub), b2 = big("DATA-DRIVEN", 966, 138, C.cyan), b3 = big("DECISION MAKING.", 1112, 98);

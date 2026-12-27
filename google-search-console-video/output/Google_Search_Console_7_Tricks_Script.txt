@@ -2,39 +2,39 @@
 Alphastrix Digital | 90 seconds | Hindi voiceover
 
 HOOK
-Scene 0 to 7 s | voice 0.25 to 6.64 s
+Scene 0 to 7 s | voice 0.16 to 6.44 s
 क्या आप Google Search Console सिर्फ Clicks और Impressions देखने के लिए इस्तेमाल करते हैं? तो आप इसका असली Power मिस कर रहे हैं।
 
 TRICK 1: REGEX FILTER
-Scene 7 to 17 s | voice 7.25 to 16.63 s
+Scene 7 to 17 s | voice 7.16 to 16.71 s
 पहली Trick है Regex Filter। इससे आप एक साथ कई Keywords को Filter कर सकते हैं। जैसे Best, Top, Price और Near Me वाले Keywords को एक ही Filter में Analyse करना।
 
 TRICK 2: DATE COMPARISON
-Scene 17 to 27 s | voice 17.25 to 26.64 s
+Scene 17 to 27 s | voice 17.16 to 26.73 s
 दूसरी Trick, Date Comparison। Last 28 Days को Previous 28 Days से Compare कीजिए और पता लगाइए कि कौन-से Keywords की Performance बढ़ रही है और कौन-सी गिर रही है।
 
 TRICK 3: HIGH IMPRESSIONS, LOW CTR
-Scene 27 to 38 s | voice 27.25 to 37.63 s
+Scene 27 to 38 s | voice 27.17 to 36.83 s
 तीसरी Trick, High Impressions लेकिन Low CTR। ऐसे Pages खोजिए जिन्हें Google दिखा तो रहा है, लेकिन लोग Click नहीं कर रहे। अब Title और Meta Description को बेहतर बनाइए।
 
 TRICK 4: POSITION 8 TO 20
-Scene 38 to 49 s | voice 38.25 to 48.63 s
+Scene 38 to 49 s | voice 38.16 to 48.71 s
 चौथी Trick, Position 8 से 20 वाले Keywords खोजिए। ये आपके Quick-Win SEO Opportunities हो सकते हैं। सही Content Improvement और Internal Linking से इन्हें बेहतर Position दिलाने की कोशिश कीजिए।
 
 TRICK 5: DEVICE ANALYSIS
-Scene 49 to 60 s | voice 49.25 to 59.64 s
+Scene 49 to 60 s | voice 49.16 to 59.73 s
 पाँचवीं Trick, Device Analysis। Mobile और Desktop की Performance अलग-अलग Check कीजिए। इससे पता चलेगा कि आपका Organic Traffic किस Device पर बेहतर Perform कर रहा है।
 
 TRICK 6: URL INSPECTION
-Scene 60 to 71 s | voice 60.25 to 70.63 s
+Scene 60 to 71 s | voice 60.17 to 70.46 s
 छठी Trick, URL Inspection। अगर आपका Important Page Google पर नहीं दिख रहा, तो URL Inspect कीजिए, Live Test चलाइए और Technical Issues ठीक करने के बाद Request Indexing कीजिए।
 
 TRICK 7: SITEMAP MONITORING
-Scene 71 to 82 s | voice 71.25 to 81.62 s
+Scene 71 to 82 s | voice 71.17 to 80.66 s
 सातवीं Trick, Sitemap Monitoring। अपनी XML Sitemap Submit कीजिए और Submitted URLs तथा Indexed Pages के बीच का Difference Track कीजिए।
 
 SUMMARY AND CTA
-Scene 82 to 90 s | voice 82.25 to 89.63 s
+Scene 82 to 90 s | voice 81.36 to 89.68 s
 याद रखिए, SEO सिर्फ Ranking चेक करना नहीं, बल्कि Data से सही Decisions लेना है। ऐसे ही Practical SEO Tips के लिए Alphastrix Digital को Follow कीजिए।
 
 The voiceover follows the supplied script word for word. English terms were spelled in Devanagari for the voice model only, so they are pronounced correctly.

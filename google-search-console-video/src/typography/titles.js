@@ -18,13 +18,13 @@ const treats = {
   // two words collide and snap together
   collide(ls, t) { ls.forEach((l, j) => { A(l, t, 0.3, { x: j ? 1100 : -1100 }, { x: j ? -16 : 16 }, "power3.in"); A(l, t + 0.3, 0.4, null, { x: 0 }, "back.out(3)"); blurMove(l, t, 0.34, 34, 0, 0.8); }); },
   // LOW sinks under its baseline, the second word opens its tracking
-  sink(ls, t) { const cs = split(ls[0]); cs.forEach((c, i) => { A(c, t + i * 0.035, 0.34, { y: -900 }, { y: 0 }, "power3.in"); if (i < 3) A(c, t + 0.42 + i * 0.05, 0.42, null, { y: 26 }, "back.out(2.5)"); }); A(ls[1], t + 0.3, 0.7, { letterSpacing: "-0.42em", opacity: 0 }, { letterSpacing: "-0.045em", opacity: 1 }, "expo.out"); },
+  sink(ls, t) { const cs = split(ls[0]); cs.forEach((c, i) => { A(c, t + i * 0.035, 0.34, { y: -1300 }, { y: 0 }, "power3.in"); if (i < 3) A(c, t + 0.42 + i * 0.05, 0.42, null, { y: 26 }, "back.out(2.5)"); }); A(ls[1], t + 0.3, 0.7, { letterSpacing: "-0.42em", opacity: 0 }, { letterSpacing: "-0.045em", opacity: 1 }, "expo.out"); },
   // number reels spin to a stop
   reel(ls, t) { A(ls[0], t, 0.5, { clipPath: "inset(100% 0 0 0)", y: 60 }, { clipPath: "inset(-10% 0 -10% 0)", y: 0 }, "expo.out"); const txt = ls[1].textContent; ls[1].textContent = ""; [...txt].forEach((ch, i) => { if (!/\d/.test(ch)) { const d = add(ls[1], h("span.c", { text: ch })); A(d, t + 0.35, 0.35, { scaleX: 0 }, { scaleX: 1 }, "expo.out"); return; } const col = h("span.c", { style: { position: "relative" } }), n = 10 + i * 3; for (let k = n; k >= 0; k--) col.append(h("span", { text: String((+ch + k) % 10), style: { display: "block", height: "1em" } })); add(ls[1], h("span.c", { style: { height: "1em", overflow: "hidden", verticalAlign: "top" } }, col)); A(col, t + 0.1, 0.6 + i * 0.1, { y: "0em" }, { y: `-${n}em` }, "power3.out"); }); },
   // each line swings in on its own hinge
   hinge(ls, t) { ls.forEach((l, j) => { l.style.transformOrigin = j ? "100% 50%" : "0 50%"; A(l, t + j * 0.1, 0.62, { rotationY: j ? -100 : 100, transformPerspective: 1100, opacity: 0 }, { rotationY: 0, transformPerspective: 1100, opacity: 1 }, "power4.out"); }); },
   // a scanner bar uncovers the title, slices slip sideways as it passes
-  scan(ls, t, box, ink) { const bar = add(box, h("div.abs", { style: { left: "80px", top: "870px", width: "8px", height: "330px", background: ink } })); A(bar, t, 0.62, { x: 0 }, { x: 910 }, "power2.inOut"); S(bar, t + 0.62, { opacity: 0 }); ls.forEach((l) => { const w = 900; D(t, 0.62, (p) => { l.style.clipPath = `inset(-10% calc(100% - ${p * w}px) -10% -2%)`; l.style.transform = p > 0 && p < 1 ? `skewX(${-10 * Math.sin(p * Math.PI)}deg)` : ""; }, "power2.inOut"); }); },
+  scan(ls, t, box, ink) { const bar = add(box, h("div.abs", { style: { left: "80px", top: "870px", width: "8px", height: "330px", background: ink, visibility: "hidden" } })); S(bar, t, { visibility: "visible" }); A(bar, t, 0.62, { x: 0 }, { x: 910 }, "power2.inOut"); S(bar, t + 0.62, { opacity: 0 }); ls.forEach((l) => { const w = 900; D(t, 0.62, (p) => { l.style.clipPath = `inset(-10% calc(100% - ${p * w}px) -10% -2%)`; l.style.transform = p > 0 && p < 1 ? `skewX(${-10 * Math.sin(p * Math.PI)}deg)` : ""; }, "power2.inOut"); }); },
   // letters fly in from scattered fragments and rebuild the word
   rebuild(ls, t) { const r = rng(21); ls.forEach((l, j) => split(l).forEach((c, i) => A(c, t + r() * 0.12 + j * 0.05, 0.62, { x: (r() - 0.5) * 900, y: (r() - 0.5) * 1100, rotation: (r() - 0.5) * 260, scale: 0.3 + r() * 1.4, opacity: 0 }, { x: 0, y: 0, rotation: 0, scale: 1, opacity: 1 }, "expo.out"))); },
 };
@@ -42,10 +42,11 @@ export function title(scene, o) {
   A(num, t, 0.5, { x: 84, y: 600, scale: 1, clipPath: "inset(0 0 100% 0)" }, { y: 372, clipPath: "inset(0 -10% -5% -10%)" }, "expo.out");
   A(num, dock, 0.58, null, { x: 128, y: 316, scale: 0.18 }, "expo.inOut");
   // lines
-  const grp = add(box, h("div.abs", { style: { left: 0, top: 0, width: "1000px", height: "300px", transformOrigin: "0 0" } }));
+  const grp = add(box, h("div.abs", { style: { left: 0, top: 0, width: "1000px", height: "300px", transformOrigin: "0 0", visibility: "hidden" } })); S(grp, t, { visibility: "visible" }); // never seen before the panel has covered the last scene
   const wrap = add(grp, h("div.abs", { style: { left: "0px", top: "0px" } }));
   const ls = lines.map((x, i) => add(wrap, h("div.tl", { text: x, style: { left: 0, top: i * size * 1.03 + "px", fontSize: size + "px", color: ink } })));
   treats[treat](ls, t + 0.1, box, ink);
+  if (treat === "sink") [...ls[0].querySelectorAll(".c")].slice(0, 3).forEach((c) => A(c, dock + 0.06, 0.4, null, { y: 0 }, "power3.inOut")); // level again once it is a header
   const k = 62 / size;
   A(grp, dock, 0.58, { x: 100, y: o.ly || 880, scale: 1 }, { x: 288, y: 293, scale: k }, "expo.inOut");
   if (dark) ls.forEach((l) => A(l, dock + 0.24, 0.12, { color: ink }, { color: "#ffffff" }, "none"));
@@ -59,7 +60,7 @@ export function keyword(parent, text, { t, x = 108, y = 1170, size = 100, color 
   const el = add(parent, h("div.kw", { text, style: { left: x + "px", top: y + "px", fontSize: size + "px", color, transformOrigin: "0 60%" } }));
   t -= lead; const q = { slam: ["hit_punch", 0.24, -12], whip: ["swish", 0.08, -17], rise: ["up", 0.15, -25], drop: ["thud", 0.3, -20], track: ["marker", 0.12, -20], flip: ["flip", 0.15, -18], wipe: ["marker", 0.12, -19] }[mode]; snd(q[0] === "swish" ? "whoosh_tile2" : q[0], t + q[1], q[2]);
   if (mode === "slam") { A(el, t, 0.26, { scale: 2.1, opacity: 0 }, { scale: 1, opacity: 1 }, "power4.in"); blurMove(el, t, 0.3, 10, 10, 0.7); }
-  if (mode === "whip") { A(el, t, 0.42, { x: 900, opacity: 1 }, { x: 0, opacity: 1 }, "expo.out"); blurMove(el, t, 0.32, 44, 0, 0.15); S(el, 0, { opacity: 0 }); }
+  if (mode === "whip") { A(el, t, 0.42, { x: 1000 }, { x: 0 }, "expo.out"); A(el, t, 0.03, { opacity: 0 }, { opacity: 1 }, "none"); blurMove(el, t, 0.32, 44, 0, 0.15); }
   if (mode === "rise") { const cs = split(el); const m = el; m.style.clipPath = "inset(-6% -5% -12% -5%)"; AS(cs, t, 0.022, 0.46, { yPercent: 130 }, { yPercent: 0 }, "expo.out"); }
   if (mode === "drop") { const cs = split(el); AS(cs, t, 0.024, 0.4, { y: -180, opacity: 0, rotation: -14 }, { y: 0, opacity: 1, rotation: 0 }, "back.out(1.6)"); }
   if (mode === "track") A(el, t, 0.6, { letterSpacing: ".5em", opacity: 0 }, { letterSpacing: "-.04em", opacity: 1 }, "expo.out");

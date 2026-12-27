@@ -9,7 +9,7 @@ export default function (sc) {
   const t0 = 17, t1 = 27; S(sc, t0 - 0.35, { display: "block" }); S(sc, t1 + 0.45, { display: "none" });
   const dock = cue("s3", "Comparison", 0, true) + 0.05;
   const T = title(sc, { n: 2, lines: ["DATE", "COMPARISON"], size: 144, color: C.blue, cover: "halves", treat: "collide", t: t0 + 0.02, dock, ly: 900 });
-  const tL = cue("s3", "Last"), tPv = cue("s3", "Previous"), tC = cue("s3", "Compare"), tF = cue("s3", "पता"), tUp = cue("s3", "बढ़"), tDn = cue("s3", "गिर"), tK = cue("s3", "Keywords");
+  const tL = cue("s3", "Last"), tPv = cue("s3", "Previous"), tC = cue("s3", "Compare"), tF = cue("s3", "पता"), tUp = cue("s3", "बढ़"), tDn = cue("s3", "कौन-सी") - 0.1, tK = cue("s3", "Keywords");
   const cam = add(sc, h("div.cam"));
   S(cam, 0, { visibility: "hidden" }); S(cam, t0 + 0.3, { visibility: "visible" });
 

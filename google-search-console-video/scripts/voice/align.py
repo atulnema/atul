@@ -39,6 +39,10 @@ for l in L:
         b=max(b,last,first); z=max(z,b+.06); last=b; r.append([w,b,min(z,end)])
     assert k==len(say),(l['id'],k,len(say))
     for q in range(len(r)-1): r[q][2]=min(r[q][2],r[q+1][1]) if r[q+1][1]>r[q][1] else r[q][2]
+    # a word ends where its sound ends, not at the start of the next word
+    for q in r:
+        i0,i1=int(q[1]*16000),int(q[2]*16000); on=np.flatnonzero(env[i0:i1]>thr*1.5)
+        if len(on): q[2]=min(q[2],q[1]+on[-1]/16000+.03)
     out[l['id']]=[dict(w=w,t0=round(start+b,3),t1=round(start+z,3)) for w,b,z in r]
     print(l['id'],pick[l['id']],'tempo %.3f gap %.2f'%(tempo,gap),'%.2f -> %.2f'%(start,start+len(y)/SR),'slot',l['slot'],'| min prob %.2f'%min(w['probability'] for w in al)); print('   ',' '.join(f'{w}@{b:.2f}' for w,b,z in r))
 sf.write('assets/audio/voiceover.wav',vo/max(1,np.abs(vo).max()/.95),SR,subtype='PCM_24'); json.dump(out,open('src/config/words.json','w'),ensure_ascii=False,indent=0)
