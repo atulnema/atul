@@ -10,7 +10,7 @@ db=lambda d:10**(d/20)
 # effects: peak of the sample lands on the cue
 sfx=np.zeros((N,2)); cache={}; log=[]
 for c in cues:
-    n=c['s']; c['g']=c.get('g',-12)-(4 if n[:4] in ('tick','key1','key2','key3','pop','pop2') else 1.5 if n in ('click','card','dock','hit_air') else 0)
+    n=c['s']; c['g']=c.get('g',-12)-(4 if n[:4] in ('tick','key1','key2','key3','pop','pop2') else 1.5 if n in ('click','card','dock','hit_air') else -6 if n[:2]=='w_' else -3 if n in ('hit_punch','hit_short','whoosh_tile1','whoosh_tile2','whoosh_tile3','whoosh_tile4') else 0)
     if n not in cache:
         x=st(f'assets/sfx/{n}.wav'); cache[n]=(x/np.abs(x).max(),int(np.argmax(np.abs(x).max(1))))
     x,pk=cache[n]
