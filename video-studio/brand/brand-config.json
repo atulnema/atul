@@ -1,0 +1,21 @@
+{
+  "brand": "Alfastrix Digital",
+  "colours": {
+    "navy": "#003087",
+    "orange": "#F28C38",
+    "white": "#FFFFFF"
+  },
+  "tone": ["confident", "precise", "practical", "premium", "clear"],
+  "typography_direction": {
+    "headlines": "Manrope or a comparable geometric sans-serif",
+    "body": "Inter or a comparable highly legible sans-serif"
+  },
+  "default_format": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "container": "MP4"
+  },
+  "avoid": ["fake statistics", "fake client results", "generic AI visuals", "excessive 3D", "unreadable captions", "unapproved logo alterations"]
+}

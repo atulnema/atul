@@ -1,0 +1,33 @@
+{
+  "format": "Character Storytelling",
+  "project": "Alfastrix Digital",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "brand": {
+    "navy": "#003087",
+    "orange": "#F28C38",
+    "white": "#FFFFFF"
+  },
+  "topic": "REPLACE_ME",
+  "audience": "REPLACE_ME",
+  "duration_seconds": 35,
+  "scenes": [
+    {
+      "id": "scene-01",
+      "duration_seconds": 5,
+      "purpose": "REPLACE_ME",
+      "visual": "REPLACE_ME",
+      "motion": "REPLACE_ME",
+      "on_screen_text": "REPLACE_ME",
+      "voiceover": "REPLACE_ME",
+      "transition": "REPLACE_ME"
+    }
+  ],
+  "assets": [],
+  "evidence_and_sources": [],
+  "notes": "Template only. Validate all content and replace placeholders before rendering."
+}

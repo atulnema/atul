@@ -1,0 +1,16 @@
+{
+  "name": "alfastrix-video-studio-kit",
+  "private": true,
+  "version": "0.1.0-test",
+  "description": "Shared render kit for Alfastrix custom animation formats. Test phase: not production-approved.",
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.1.0",
+    "@fontsource/jetbrains-mono": "^5.1.0",
+    "@fontsource/manrope": "^5.1.0",
+    "gsap": "^3.12.5"
+  }
+}

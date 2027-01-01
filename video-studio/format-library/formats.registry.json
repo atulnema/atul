@@ -1,0 +1,469 @@
+{
+  "version": "0.1.0-test",
+  "status_legend": {
+    "tested": "custom template exists and a proof render passed automated checks in this repo",
+    "not-built": "no custom template yet; render.mjs refuses this format",
+    "operational": "true only after a real project passes Gates 1-5 with this format"
+  },
+  "objectives": {
+    "brand-statement": "Say what Alfastrix believes or stands for",
+    "thought-leadership": "Interpret a trend or share an expert point of view",
+    "myth-busting": "Correct a common belief",
+    "hook-insert": "Short opener or insert inside a longer video",
+    "educate-explain": "Teach how something works",
+    "demonstrate-process": "Show a digital workflow or interface step by step",
+    "compare-transform": "Show a change between two states",
+    "case-study": "Present a real, evidenced client result",
+    "report-data": "Present verified numbers",
+    "system-architecture": "Explain a layered system and how its parts relate",
+    "local-discovery": "Explain local search, service areas or customer journeys",
+    "announce-launch": "Announce a new service, package or offer",
+    "event-promo": "Promote an event, webinar or seasonal campaign",
+    "storytelling": "Make a lesson relatable through a scenario"
+  },
+  "evidence_flags": {
+    "verified_data": "--has-verified-data: numbers with source, date and definitions",
+    "verified_location_data_or_illustrative_label": "--has-location-data, otherwise the map must be labelled illustrative",
+    "evidence_status_declared": "--has-case-evidence for real client results, otherwise labelled hypothetical",
+    "product_or_logo_asset_or_abstract_metaphor": "--has-product-asset, otherwise use an original abstract object",
+    "licensed_or_original_imagery": "--has-licensed-imagery, otherwise original vector shapes only",
+    "ui_reference_or_permission_for_illustrative_mockup": "--has-ui-reference, otherwise a labelled conceptual mock-up",
+    "component_list_with_real_relationships": "component list must be defined before build",
+    "voiceover_plan": "--has-voiceover or approval to use synthetic voice",
+    "fictional_scenario_label": "scenario must be labelled fictional unless real",
+    "approved_headline_and_cta": "headline and CTA must be approved"
+  },
+  "formats": [
+    {
+      "id": "kinetic-typography",
+      "folder": "01-kinetic-typography",
+      "name": "Kinetic Typography",
+      "route": {
+        "type": "custom",
+        "engine": "GSAP + HTML/CSS (studio/render.mjs)",
+        "upstream_skill": null,
+        "upstream_notes": "No upstream equivalent. /minimalistic-graphics and /dan-koe are monochrome line-art one-liners (about 4-6 s); usable only as a short insert after copying their template to add brand colours."
+      },
+      "status": {
+        "template": "tested",
+        "last_test": "projects/_test-kinetic-typography",
+        "operational": false,
+        "note": "Pipeline proof passed technical checks. Not production-approved until a real project clears Gates 1-5."
+      },
+      "objectives": {
+        "brand-statement": 3,
+        "thought-leadership": 2,
+        "myth-busting": 3,
+        "hook-insert": 3,
+        "announce-launch": 1,
+        "educate-explain": 1
+      },
+      "keywords": [
+        "myth",
+        "mistake",
+        "truth",
+        "why",
+        "insight",
+        "statement",
+        "positioning",
+        "belief",
+        "manifesto",
+        "quote",
+        "lesson",
+        "stop",
+        "hook"
+      ],
+      "requires": [],
+      "pairs_well_with": [
+        "motion-posters",
+        "before-after",
+        "data-visualisation"
+      ]
+    },
+    {
+      "id": "ui-saas-animation",
+      "folder": "02-ui-saas-animation",
+      "name": "UI / SaaS Animation",
+      "route": {
+        "type": "custom",
+        "engine": "GSAP + HTML/CSS/SVG",
+        "upstream_skill": null,
+        "upstream_notes": "No upstream equivalent."
+      },
+      "status": {
+        "template": "not-built",
+        "last_test": null,
+        "operational": false
+      },
+      "objectives": {
+        "demonstrate-process": 3,
+        "educate-explain": 2,
+        "announce-launch": 1
+      },
+      "keywords": [
+        "website",
+        "landing page",
+        "booking",
+        "form",
+        "dashboard",
+        "automation",
+        "whatsapp",
+        "crm",
+        "checkout",
+        "enquiry",
+        "workflow",
+        "google business profile",
+        "gbp",
+        "search results",
+        "app"
+      ],
+      "requires": [
+        "ui_reference_or_permission_for_illustrative_mockup"
+      ],
+      "pairs_well_with": [
+        "kinetic-typography",
+        "before-after"
+      ]
+    },
+    {
+      "id": "editorial-collage",
+      "folder": "03-editorial-collage",
+      "name": "Editorial Collage",
+      "route": {
+        "type": "custom",
+        "engine": "GSAP + HTML/CSS/SVG",
+        "upstream_skill": null,
+        "upstream_notes": "No upstream equivalent."
+      },
+      "status": {
+        "template": "not-built",
+        "last_test": null,
+        "operational": false
+      },
+      "objectives": {
+        "thought-leadership": 3,
+        "storytelling": 2,
+        "educate-explain": 1,
+        "brand-statement": 1
+      },
+      "keywords": [
+        "ai",
+        "trend",
+        "future",
+        "culture",
+        "campaign",
+        "narrative",
+        "opinion",
+        "industry",
+        "change",
+        "era"
+      ],
+      "requires": [
+        "licensed_or_original_imagery"
+      ],
+      "pairs_well_with": [
+        "kinetic-typography"
+      ]
+    },
+    {
+      "id": "before-after",
+      "folder": "04-before-after",
+      "name": "Before vs After Transformation",
+      "route": {
+        "type": "custom",
+        "engine": "GSAP masks/wipes + HTML/CSS/SVG",
+        "upstream_skill": null,
+        "upstream_notes": "No upstream equivalent."
+      },
+      "status": {
+        "template": "not-built",
+        "last_test": null,
+        "operational": false
+      },
+      "objectives": {
+        "compare-transform": 3,
+        "case-study": 3,
+        "educate-explain": 1,
+        "demonstrate-process": 1
+      },
+      "keywords": [
+        "before",
+        "after",
+        "fix",
+        "improve",
+        "redesign",
+        "audit",
+        "transformation",
+        "vs",
+        "versus",
+        "old",
+        "new",
+        "upgrade",
+        "optimise",
+        "optimize"
+      ],
+      "requires": [
+        "evidence_status_declared"
+      ],
+      "pairs_well_with": [
+        "ui-saas-animation",
+        "data-visualisation"
+      ]
+    },
+    {
+      "id": "data-visualisation",
+      "folder": "05-data-visualisation",
+      "name": "Animated Data Visualisation",
+      "route": {
+        "type": "hybrid",
+        "engine": "SVG/Canvas + GSAP (custom) or upstream /graph",
+        "upstream_skill": "/graph",
+        "upstream_notes": "/graph = one smooth line plus one counting number, 4 s, black/white only (no colour parameter). Fits a single verified growth metric as an insert; brand colours need a copied template. Bars, funnels and comparisons need a custom template."
+      },
+      "status": {
+        "template": "not-built",
+        "last_test": null,
+        "upstream": "available upstream (artemnovitckii/claude-animation-skills), NOT installed or tested in this environment",
+        "operational": false
+      },
+      "objectives": {
+        "report-data": 3,
+        "case-study": 2,
+        "thought-leadership": 1,
+        "educate-explain": 1
+      },
+      "keywords": [
+        "data",
+        "statistics",
+        "stats",
+        "growth",
+        "traffic",
+        "report",
+        "trend",
+        "funnel",
+        "percent",
+        "%",
+        "numbers",
+        "results",
+        "ctr",
+        "impressions",
+        "conversion rate"
+      ],
+      "requires": [
+        "verified_data"
+      ],
+      "pairs_well_with": [
+        "kinetic-typography",
+        "before-after"
+      ]
+    },
+    {
+      "id": "3d-exploded-view",
+      "folder": "06-3d-exploded-view",
+      "name": "3D Exploded View",
+      "route": {
+        "type": "hybrid",
+        "engine": "Three.js (custom) or adapted upstream /breakdown",
+        "upstream_skill": "/breakdown",
+        "upstream_notes": "/breakdown models a phone only (6 fixed layers, dark backdrop, 4.2 s; accent colour configurable). A website/SEO stack needs new geometry in a copied template, which is close to a custom build."
+      },
+      "status": {
+        "template": "not-built",
+        "last_test": null,
+        "upstream": "available upstream (artemnovitckii/claude-animation-skills), NOT installed or tested in this environment",
+        "operational": false
+      },
+      "objectives": {
+        "system-architecture": 3,
+        "educate-explain": 2
+      },
+      "keywords": [
+        "layers",
+        "stack",
+        "architecture",
+        "components",
+        "technical seo",
+        "inside",
+        "anatomy",
+        "structure",
+        "system",
+        "framework",
+        "parts"
+      ],
+      "requires": [
+        "component_list_with_real_relationships"
+      ],
+      "pairs_well_with": [
+        "kinetic-typography",
+        "ui-saas-animation"
+      ]
+    },
+    {
+      "id": "3d-map-animation",
+      "folder": "07-3d-map-animation",
+      "name": "3D Map Animation",
+      "route": {
+        "type": "hybrid",
+        "engine": "Three.js (custom) or upstream /map-route",
+        "upstream_skill": "/map-route",
+        "upstream_notes": "/map-route renders a fictional white city, fixed route shape, decorative place names, 4 s, accent configurable. Suitable only as a clearly labelled ILLUSTRATIVE schematic. Verified geography needs a custom build with sourced map data."
+      },
+      "status": {
+        "template": "not-built",
+        "last_test": null,
+        "upstream": "available upstream (artemnovitckii/claude-animation-skills), NOT installed or tested in this environment",
+        "operational": false
+      },
+      "objectives": {
+        "local-discovery": 3,
+        "educate-explain": 1,
+        "storytelling": 1
+      },
+      "keywords": [
+        "local",
+        "near me",
+        "map",
+        "maps",
+        "service area",
+        "city",
+        "area",
+        "location",
+        "nearby",
+        "route",
+        "visit",
+        "store",
+        "clinic",
+        "directions",
+        "local seo"
+      ],
+      "requires": [
+        "verified_location_data_or_illustrative_label"
+      ],
+      "pairs_well_with": [
+        "ui-saas-animation",
+        "kinetic-typography"
+      ]
+    },
+    {
+      "id": "3d-product-animation",
+      "folder": "08-3d-product-animation",
+      "name": "3D Product Animation",
+      "route": {
+        "type": "custom",
+        "engine": "Three.js",
+        "upstream_skill": null,
+        "upstream_notes": "No upstream equivalent."
+      },
+      "status": {
+        "template": "not-built",
+        "last_test": null,
+        "operational": false
+      },
+      "objectives": {
+        "announce-launch": 3,
+        "brand-statement": 2
+      },
+      "keywords": [
+        "launch",
+        "new service",
+        "introducing",
+        "premium",
+        "package",
+        "product",
+        "offer",
+        "brand film",
+        "reveal"
+      ],
+      "requires": [
+        "product_or_logo_asset_or_abstract_metaphor"
+      ],
+      "pairs_well_with": [
+        "motion-posters",
+        "kinetic-typography"
+      ]
+    },
+    {
+      "id": "character-storytelling",
+      "folder": "09-character-storytelling",
+      "name": "Character Storytelling",
+      "route": {
+        "type": "upstream-engine",
+        "engine": "upstream /stick-figure or /zach-d-films engine, heavily customised",
+        "upstream_skill": "/stick-figure, /zach-d-films",
+        "upstream_notes": "Full 30-45 s engines with voice + word timing (needs ./install.sh --voice, ~1 GB models). Default looks are bright cartoon / 3D cartoon, not the Alfastrix palette; props and environments must be rewritten per story."
+      },
+      "status": {
+        "template": "not-built",
+        "last_test": null,
+        "upstream": "available upstream (artemnovitckii/claude-animation-skills), NOT installed or tested in this environment",
+        "operational": false
+      },
+      "objectives": {
+        "storytelling": 3,
+        "educate-explain": 2
+      },
+      "keywords": [
+        "shop owner",
+        "customer",
+        "story",
+        "scenario",
+        "day in the life",
+        "struggle",
+        "owner",
+        "business owner",
+        "relatable",
+        "what if"
+      ],
+      "requires": [
+        "voiceover_plan",
+        "fictional_scenario_label"
+      ],
+      "pairs_well_with": [
+        "kinetic-typography"
+      ]
+    },
+    {
+      "id": "motion-posters",
+      "folder": "10-motion-posters",
+      "name": "Motion Posters",
+      "route": {
+        "type": "custom",
+        "engine": "GSAP + HTML/CSS/SVG",
+        "upstream_skill": null,
+        "upstream_notes": "No upstream equivalent."
+      },
+      "status": {
+        "template": "not-built",
+        "last_test": null,
+        "operational": false
+      },
+      "objectives": {
+        "announce-launch": 3,
+        "brand-statement": 2,
+        "event-promo": 3,
+        "hook-insert": 1
+      },
+      "keywords": [
+        "announcement",
+        "event",
+        "webinar",
+        "offer",
+        "festival",
+        "diwali",
+        "hiring",
+        "now open",
+        "launch",
+        "save the date",
+        "promo",
+        "campaign"
+      ],
+      "requires": [
+        "approved_headline_and_cta"
+      ],
+      "pairs_well_with": [
+        "kinetic-typography",
+        "3d-product-animation"
+      ]
+    }
+  ]
+}

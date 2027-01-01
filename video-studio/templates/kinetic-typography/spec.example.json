@@ -1,0 +1,11 @@
+{
+  "format_id": "kinetic-typography",
+  "name": "example",
+  "canvas": { "width": 1080, "height": 1920, "fps": 30 },
+  "illustrative_label": null,
+  "style": { "background": "navy", "align": "left", "max_size": 128 },
+  "beats": [
+    { "kicker": "REPLACE_ME optional mono label", "lines": ["REPLACE_ME headline line 1", "REPLACE_ME line 2"], "emphasis": ["REPLACE_ME"] }
+  ],
+  "lockup": { "wordmark": "Alfastrix Digital", "tagline": "REPLACE_ME", "logo": null, "hold": 2.4 }
+}

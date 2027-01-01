@@ -1,0 +1,37 @@
+{
+  "gate1_brief": {
+    "approved": false,
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "gate2_concept": {
+    "approved": false,
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "gate3_script_storyboard": {
+    "approved": false,
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "gate4_build_proof": {
+    "approved": false,
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "gate5_qa": {
+    "approved": false,
+    "by": null,
+    "at": null,
+    "note": null
+  },
+  "_meta": {
+    "format_id": "kinetic-typography",
+    "created_at": "2026-12-05T06:02:14+00:00",
+    "template_status_at_creation": "tested"
+  }
+}

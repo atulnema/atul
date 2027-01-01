@@ -1,0 +1,45 @@
+/* Alfastrix shared stage styles. Source of truth for colours: ../../brand/brand-config.json */
+@font-face { font-family: 'Manrope'; font-weight: 500; src: url('../fonts/manrope-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-weight: 700; src: url('../fonts/manrope-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-weight: 800; src: url('../fonts/manrope-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 400; src: url('../fonts/inter-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 500; src: url('../fonts/inter-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 600; src: url('../fonts/inter-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 500; src: url('../fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+
+:root {
+  --navy: #003087;
+  --orange: #F28C38;
+  --white: #FFFFFF;
+  --navy-deep: #00225f;          /* navy at lower lightness, for depth only */
+  --ink-soft: rgba(255,255,255,0.72);
+  --stage-w: 1080px;
+  --stage-h: 1920px;
+  /* Platform-safe area, same convention as the upstream kit: top 220, bottom 420, sides 100 */
+  --safe-top: 220px;
+  --safe-bottom: 420px;
+  --safe-side: 100px;
+  --font-head: 'Manrope', 'Inter Tight', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: var(--stage-w); height: var(--stage-h); overflow: hidden; background: #000; }
+#stage {
+  position: relative; width: var(--stage-w); height: var(--stage-h); overflow: hidden;
+  font-family: var(--font-body); color: var(--white); background: var(--navy);
+  -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision;
+}
+.safe {
+  position: absolute; left: var(--safe-side); right: var(--safe-side);
+  top: var(--safe-top); bottom: var(--safe-bottom);
+}
+/* Proof marker sits in the top platform-UI band, which is covered on Reels/Shorts anyway */
+#proof-tag {
+  position: absolute; top: 48px; left: 48px; z-index: 99; display: none;
+  font: 500 22px/1 var(--font-mono); letter-spacing: 0.12em; color: rgba(255,255,255,0.55);
+  border: 1px solid rgba(255,255,255,0.35); padding: 10px 14px; text-transform: uppercase;
+}
+/* Safe-area guide, only with ?guides in the URL */
+#safe-guide { position: absolute; inset: var(--safe-top) var(--safe-side) var(--safe-bottom); outline: 3px dashed #ff3b3b; z-index: 98; display: none; pointer-events: none; }

@@ -1,0 +1,49 @@
+{
+  "format": "Kinetic Typography",
+  "format_id": "kinetic-typography",
+  "mode": "proof",
+  "output": "renders/website-visitors-no-enquiries.proof.mp4",
+  "contact_sheet": "renders/website-visitors-no-enquiries.proof.sheet.jpg",
+  "sheet_times_s": [
+    1.44,
+    4.33,
+    7.22,
+    10.11,
+    12.99,
+    15.88,
+    18.77,
+    21.66
+  ],
+  "expected": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 693,
+    "duration_s": 23.1
+  },
+  "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 693,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "duration": 23.1
+  },
+  "verification": {
+    "pass": true,
+    "checks": {
+      "file_exists": true,
+      "width_1080": true,
+      "height_1920": true,
+      "fps_30": true,
+      "frame_count_matches": true,
+      "duration_matches": true,
+      "h264_yuv420p": true,
+      "no_template_errors": true
+    }
+  },
+  "template_errors": [],
+  "rendered_at": "2026-12-05T06:03:12.921Z",
+  "note": "Automated technical checks only. Visual, copy, contrast and claims QA must be done by inspecting the contact sheet and the video, and recorded in qa.md."
+}
