@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Alphastrix Digital — 15s vertical intro</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      /* Brand fonts, self-hosted (latin subset) */
+      @font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: block; src: url("assets/fonts/InstrumentSerif-400-italic.woff2") format("woff2"); }
+      @font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: block; src: url("assets/fonts/InstrumentSerif-400-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 400 700; font-display: block; src: url("assets/fonts/InterTight-400-normal.woff2") format("woff2"); }
+
+      /* Brand palette, matched to the website's tailwind config */
+      :root {
+        --ground: #07070a;
+        --ink-800: #121219;
+        --ink-700: #1c1c26;
+        --bone: #f2efe9;
+        --mist: #9a98a6;
+        --acid: #c8ff4d;
+        --iris: #7c5cff;
+        --font-sans: "Inter Tight", system-ui, sans-serif;
+        --font-serif: "Instrument Serif", Georgia, serif;
+        --pad: 96px;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        font-family: var(--font-sans);
+        color: var(--bone);
+        background: var(--ground);
+      }
+      .clip { position: absolute; inset: 0; }
+
+      /* ---------- Persistent background ---------- */
+      .grid {
+        background-image:
+          linear-gradient(to right, rgba(242, 239, 233, 0.06) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(242, 239, 233, 0.06) 1px, transparent 1px);
+        background-size: 90px 90px;
+        background-position: center;
+        -webkit-mask-image: radial-gradient(ellipse at center, #000 25%, transparent 72%);
+        mask-image: radial-gradient(ellipse at center, #000 25%, transparent 72%);
+      }
+      .orb { position: absolute; border-radius: 50%; filter: blur(140px); }
+      .orb-iris { width: 900px; height: 900px; left: -300px; top: 160px; background: var(--iris); opacity: 0.45; }
+      .orb-acid { width: 700px; height: 700px; right: -260px; bottom: 120px; background: var(--acid); opacity: 0.16; }
+      .grain {
+        opacity: 0.07;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        z-index: 50;
+      }
+      .eyebrow {
+        font-size: 30px;
+        font-weight: 500;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--mist);
+      }
+      .eyebrow b { color: var(--acid); font-weight: 600; }
+      .mask { overflow: hidden; display: block; padding-bottom: 0.06em; }
+      .mask > span { display: inline-block; will-change: transform; }
+
+      /* ---------- Scene 1: mark + counter ---------- */
+      #s1 { display: flex; align-items: center; justify-content: center; }
+      #mark1 { width: 380px; height: 380px; }
+      .s1-corner {
+        position: absolute;
+        left: var(--pad);
+        right: var(--pad);
+        bottom: 420px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+      .odo { display: flex; font-size: 120px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; height: 1em; overflow: hidden; }
+      .odo .col { display: flex; flex-direction: column; }
+      .odo .col span { height: 1em; display: block; }
+      .odo .pct { color: var(--acid); font-size: 60px; align-self: flex-start; margin-left: 6px; }
+      .s1-top { position: absolute; top: 300px; left: var(--pad); right: var(--pad); display: flex; justify-content: space-between; }
+
+      #wipe { background: var(--acid); z-index: 40; }
+
+      /* ---------- Scene 2: hero line ---------- */
+      #s2 { padding: 0 var(--pad); display: flex; flex-direction: column; justify-content: center; }
+      .hero { font-size: 168px; font-weight: 600; line-height: 0.98; letter-spacing: -0.05em; margin-top: 48px; }
+      .rot { position: relative; height: 1.15em; font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 250px; letter-spacing: -0.02em; color: var(--acid); line-height: 1.05; }
+      .rot span { position: absolute; left: 0; top: 0; }
+      .s2-foot { margin-top: 70px; font-size: 40px; line-height: 1.35; color: var(--mist); max-width: 820px; }
+      .s2-foot em { color: var(--bone); font-style: normal; }
+
+      /* ---------- Scene 3: services ---------- */
+      #s3 { padding: 0 var(--pad); display: flex; flex-direction: column; justify-content: center; }
+      .s3-head { font-size: 96px; font-weight: 600; letter-spacing: -0.045em; line-height: 1.02; margin: 34px 0 70px; }
+      .s3-head i { font-family: var(--font-serif); font-weight: 400; color: var(--acid); letter-spacing: -0.01em; }
+      .row { position: relative; padding: 38px 0 40px; }
+      .row .rule { position: absolute; top: 0; left: 0; right: 0; height: 2px; background: rgba(242, 239, 233, 0.18); transform-origin: left center; }
+      .row .line { display: flex; align-items: baseline; gap: 34px; }
+      .row .no { font-size: 32px; font-weight: 600; color: var(--acid); letter-spacing: 0.04em; width: 64px; }
+      .row .t { font-size: 76px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+      .row .tags { display: flex; gap: 14px; margin: 22px 0 0 98px; }
+      .tag { font-size: 28px; color: var(--mist); border: 1.5px solid rgba(242, 239, 233, 0.2); border-radius: 99px; padding: 8px 22px; }
+      .band {
+        position: absolute;
+        left: -120px;
+        right: -120px;
+        bottom: 120px;
+        height: 108px;
+        background: var(--acid);
+        color: var(--ground);
+        transform: rotate(-4deg);
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        z-index: 5;
+      }
+      .band .track { display: flex; white-space: nowrap; font-size: 46px; font-weight: 600; letter-spacing: -0.02em; }
+      .band .track span { padding: 0 28px; }
+      .band .track span.dot { padding: 0; color: var(--iris); }
+
+      /* ---------- Scene 4: process ---------- */
+      #s4 { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .steps { position: relative; width: 100%; height: 260px; }
+      .step { position: absolute; left: 0; right: 0; top: 0; text-align: center; font-size: 200px; font-weight: 700; letter-spacing: -0.06em; line-height: 1.2; }
+      .step.last { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: var(--acid); font-size: 260px; line-height: 0.92; }
+      .s4-meta { position: absolute; top: 560px; left: var(--pad); right: var(--pad); display: flex; justify-content: space-between; }
+      .s4-idx { font-size: 34px; font-weight: 600; color: var(--bone); font-variant-numeric: tabular-nums; }
+      .s4-idx .cur { display: inline-block; height: 1.2em; overflow: hidden; vertical-align: top; }
+      .s4-idx .cur > span { display: flex; flex-direction: column; color: var(--acid); }
+      .s4-idx .cur > span > b { height: 1.2em; line-height: 1.2em; font-weight: 600; }
+      .bar { position: absolute; bottom: 560px; left: var(--pad); right: var(--pad); height: 4px; background: rgba(242, 239, 233, 0.14); border-radius: 4px; overflow: hidden; }
+      .bar i { position: absolute; inset: 0; background: var(--acid); transform-origin: left center; transform: scaleX(0); }
+
+      /* ---------- Scene 5: end card ---------- */
+      #s5 { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: var(--ground); z-index: 30; }
+      #s5 .halo { position: absolute; width: 1100px; height: 1100px; border-radius: 50%; background: radial-gradient(circle, rgba(124, 92, 255, 0.42), rgba(124, 92, 255, 0) 62%); top: 330px; left: -10px; }
+      #mark5 { width: 230px; height: 230px; position: relative; }
+      .word { position: relative; margin-top: 64px; font-size: 168px; font-weight: 700; letter-spacing: -0.06em; line-height: 0.95; }
+      .word2 { position: relative; font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 190px; letter-spacing: -0.02em; color: var(--acid); line-height: 1; }
+      .tagline { position: relative; margin-top: 58px; font-size: 42px; line-height: 1.35; color: var(--mist); }
+      .tagline em { font-style: normal; color: var(--bone); }
+      .s5-foot { position: absolute; left: var(--pad); right: var(--pad); bottom: 420px; display: flex; justify-content: space-between; align-items: center; }
+      .pill { font-size: 34px; font-weight: 600; color: var(--ground); background: var(--acid); padding: 20px 38px; border-radius: 99px; }
+      .s5-loc { font-size: 28px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mist); }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="15"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- Persistent background -->
+      <div id="bg" class="clip" data-start="0" data-duration="15" data-track-index="0">
+        <div id="grid" class="clip grid"></div>
+        <div id="orbA" class="orb orb-iris"></div>
+        <div id="orbB" class="orb orb-acid"></div>
+      </div>
+
+      <!-- Scene 1 — the mark assembles while a counter runs to 100 -->
+      <div id="s1" class="clip" data-start="0" data-duration="2.75" data-track-index="1">
+        <div class="s1-top">
+          <div class="eyebrow" id="s1-a">Alphastrix <b>/</b> Digital</div>
+          <div class="eyebrow" id="s1-b">Est. India</div>
+        </div>
+        <svg id="mark1" viewBox="0 0 32 32" aria-hidden="true">
+          <path id="m1-acid" d="M16 5 27 27H21L16 17 11 27H5L16 5Z" fill="#C8FF4D" />
+          <path id="m1-iris" d="M16 5 27 27H21L16 17Z" fill="#7C5CFF" opacity=".9" />
+        </svg>
+        <div class="s1-corner">
+          <div class="eyebrow" id="s1-c">Loading growth</div>
+          <div class="odo" id="odo">
+            <div class="col" id="odo-h"><span>0</span><span>1</span></div>
+            <div class="col" id="odo-t"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></div>
+            <div class="col" id="odo-o"></div>
+            <div class="pct">%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lime curtain that carries the cut from scene 1 to scene 2 -->
+      <div id="wipe" class="clip" data-start="2.2" data-duration="1.0" data-track-index="9"></div>
+
+      <!-- Scene 2 — hero line with the rotating keyword from the website -->
+      <div id="s2" class="clip" data-start="2.6" data-duration="4.1" data-track-index="2">
+        <div class="mask"><span class="eyebrow" id="s2-eye">Growth-focused <b>digital agency</b></span></div>
+        <div class="hero">
+          <div class="mask"><span>We build</span></div>
+          <div class="mask"><span>brands that</span></div>
+        </div>
+        <div class="rot" id="rot">
+          <span id="w1">grow.</span>
+          <span id="w2">convert.</span>
+          <span id="w3">lead.</span>
+          <span id="w4">scale.</span>
+        </div>
+        <div class="s2-foot" id="s2-foot">SEO, performance ads, web and social. <em>Strategy and execution under one roof.</em></div>
+      </div>
+
+      <!-- Scene 3 — services -->
+      <div id="s3" class="clip" data-start="6.6" data-duration="3.95" data-track-index="3">
+        <div class="mask"><span class="eyebrow" id="s3-eye"><b>—</b> What we do</span></div>
+        <div class="s3-head">
+          <div class="mask"><span>Four ways we</span></div>
+          <div class="mask"><span>move the <i>needle.</i></span></div>
+        </div>
+        <div class="row" id="r1"><div class="rule"></div><div class="line"><span class="no">01</span><span class="t">SEO &amp; Content</span></div><div class="tags"><span class="tag">Technical SEO</span><span class="tag">Content</span><span class="tag">Local SEO</span></div></div>
+        <div class="row" id="r2"><div class="rule"></div><div class="line"><span class="no">02</span><span class="t">Performance Ads</span></div><div class="tags"><span class="tag">Google</span><span class="tag">Meta</span><span class="tag">LinkedIn</span></div></div>
+        <div class="row" id="r3"><div class="rule"></div><div class="line"><span class="no">03</span><span class="t">Web Design &amp; Build</span></div><div class="tags"><span class="tag">UX/UI</span><span class="tag">Next.js</span><span class="tag">Landing Pages</span></div></div>
+        <div class="row" id="r4"><div class="rule"></div><div class="line"><span class="no">04</span><span class="t">Brand &amp; Social</span></div><div class="tags"><span class="tag">Identity</span><span class="tag">Social</span><span class="tag">Creative</span></div></div>
+        <div class="band" id="band">
+          <div class="track" id="track">
+            <span>Search Engine Optimisation</span><span class="dot">✦</span>
+            <span>Performance Marketing</span><span class="dot">✦</span>
+            <span>Brand Strategy</span><span class="dot">✦</span>
+            <span>Web Design &amp; Development</span><span class="dot">✦</span>
+            <span>Content That Ranks</span><span class="dot">✦</span>
+            <span>Conversion Optimisation</span><span class="dot">✦</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 4 — process -->
+      <div id="s4" class="clip" data-start="10.4" data-duration="2.4" data-track-index="4">
+        <div class="s4-meta">
+          <div class="eyebrow" id="s4-eye"><b>—</b> How we work</div>
+          <div class="s4-idx" id="s4-idx"><span class="cur"><span id="idx-roll"><b>01</b><b>02</b><b>03</b><b>04</b></span></span> / 04</div>
+        </div>
+        <div class="steps">
+          <div class="step" id="p1">Discover</div>
+          <div class="step" id="p2">Strategise</div>
+          <div class="step" id="p3">Execute</div>
+          <div class="step last" id="p4">Scale.</div>
+        </div>
+        <div class="bar"><i id="bar"></i></div>
+      </div>
+
+      <!-- Scene 5 — end card -->
+      <div id="s5" class="clip" data-start="12.55" data-duration="2.45" data-track-index="5">
+        <div class="halo" id="halo"></div>
+        <svg id="mark5" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 5 27 27H21L16 17 11 27H5L16 5Z" fill="#C8FF4D" />
+          <path d="M16 5 27 27H21L16 17Z" fill="#7C5CFF" opacity=".9" />
+        </svg>
+        <div class="word mask"><span id="wm1">Alphastrix</span></div>
+        <div class="word2 mask"><span id="wm2">Digital</span></div>
+        <div class="tagline" id="tag">We build brands that <em>grow.</em></div>
+        <div class="s5-foot" id="s5-foot">
+          <div class="pill">@alphastrix_</div>
+          <div class="s5-loc">India · Worldwide</div>
+        </div>
+      </div>
+
+      <div id="grain" class="clip grain" data-start="0" data-duration="15" data-track-index="10"></div>
+    </div>
+
+    <script>
+      // Fill the odometer's ones column: 0–9 ten times, then a final 0 (101 cells for 0→100).
+      (function () {
+        const col = document.getElementById("odo-o");
+        let html = "";
+        for (let i = 0; i <= 100; i++) html += "<span>" + (i % 10) + "</span>";
+        col.innerHTML = html;
+      })();
+
+      const tl = gsap.timeline({ paused: true });
+      const E = "expo.out";
+      const EIO = "expo.inOut";
+
+      // ---------- Background drift (whole film) ----------
+      tl.fromTo("#grid", { scale: 1 }, { scale: 1.18, duration: 15, ease: "none" }, 0);
+      tl.fromTo("#grid", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power2.out" }, 0);
+      tl.fromTo("#orbA", { x: 0, y: 0, scale: 0.6, opacity: 0 }, { x: 260, y: 420, scale: 1.1, opacity: 0.45, duration: 15, ease: "sine.inOut" }, 0);
+      tl.fromTo("#orbB", { x: 0, y: 0, scale: 0.7 }, { x: -320, y: -600, scale: 1.15, duration: 15, ease: "sine.inOut" }, 0);
+
+      // ---------- Scene 1 (0 – 2.6) ----------
+      tl.from(["#s1-a", "#s1-b", "#s1-c"], { opacity: 0, y: 24, duration: 0.7, ease: E, stagger: 0.08 }, 0.15);
+      tl.from("#m1-acid", { scale: 0, rotation: -25, transformOrigin: "50% 85%", duration: 1.1, ease: "back.out(1.8)" }, 0.2);
+      tl.from("#m1-iris", { x: 14, opacity: 0, duration: 0.9, ease: E }, 0.65);
+      tl.to("#mark1", { scale: 1.08, duration: 1.1, ease: "sine.inOut" }, 1.0);
+      tl.from("#odo", { opacity: 0, y: 30, duration: 0.5, ease: E }, 0.1);
+      // Odometer: stepped columns read as a real 00 → 100 count
+      // One exact keyframe per number, timed on a power2.out curve so the count slows into 100.
+      for (let i = 0; i <= 100; i++) {
+        const t = 0.2 + 1.9 * (1 - Math.sqrt(1 - i / 100));
+        tl.set("#odo-o", { y: -i + "em" }, t);
+        if (i % 10 === 0) tl.set("#odo-t", { y: -(i / 10) + "em" }, t);
+      }
+      tl.set("#odo-h", { y: "-1em" }, 2.1);
+      tl.to("#mark1", { scale: 2.6, rotation: 8, opacity: 0, duration: 0.55, ease: "expo.in" }, 2.1);
+
+      // Lime curtain: rises over scene 1, then clears off the top to reveal scene 2
+      tl.fromTo("#wipe", { yPercent: 100 }, { yPercent: 0, duration: 0.42, ease: "expo.in" }, 2.2);
+      tl.to("#wipe", { yPercent: -100, duration: 0.55, ease: "expo.out" }, 2.65);
+
+      // ---------- Scene 2 (2.6 – 6.7) ----------
+      tl.from("#s2 .mask > span", { yPercent: 115, duration: 0.9, ease: E, stagger: 0.09 }, 2.7);
+      // Rotating keyword: in with blur, out upward — same rhythm as the website hero
+      const words = ["#w1", "#w2", "#w3", "#w4"];
+      tl.set(words, { opacity: 0 }, 0);
+      const wordStart = 3.05;
+      const wordGap = 0.78;
+      words.forEach((w, i) => {
+        const t = wordStart + i * wordGap;
+        tl.fromTo(w, { opacity: 0, yPercent: 45, filter: "blur(18px)" }, { opacity: 1, yPercent: 0, filter: "blur(0px)", duration: 0.5, ease: E }, t);
+        if (i < words.length - 1) {
+          tl.to(w, { opacity: 0, yPercent: -40, filter: "blur(14px)", duration: 0.34, ease: "power2.in" }, t + wordGap - 0.3);
+        }
+      });
+      tl.from("#s2-foot", { opacity: 0, y: 40, duration: 0.8, ease: E }, 3.4);
+      tl.to("#s2 > *", { yPercent: -18, opacity: 0, duration: 0.45, ease: "expo.in", stagger: 0.04 }, 6.2);
+
+      // ---------- Scene 3 (6.6 – 10.55) ----------
+      tl.from("#s3 .mask > span", { yPercent: 115, duration: 0.85, ease: E, stagger: 0.08 }, 6.65);
+      ["#r1", "#r2", "#r3", "#r4"].forEach((r, i) => {
+        const t = 7.05 + i * 0.28;
+        tl.from(r + " .rule", { scaleX: 0, duration: 0.8, ease: EIO }, t);
+        tl.from(r + " .line", { x: -60, opacity: 0, duration: 0.7, ease: E }, t + 0.1);
+        tl.from(r + " .tag", { opacity: 0, y: 16, duration: 0.5, ease: E, stagger: 0.05 }, t + 0.25);
+      });
+      // Each service number glows in turn once the list has landed
+      ["#r1", "#r2", "#r3", "#r4"].forEach((r, i) => {
+        const t = 8.6 + i * 0.28;
+        tl.to(r + " .t", { color: "#C8FF4D", duration: 0.18, ease: "power1.out" }, t);
+        tl.to(r + " .t", { color: "#F2EFE9", duration: 0.4, ease: "power1.in" }, t + 0.3);
+      });
+      tl.from("#band", { yPercent: 160, rotation: 4, duration: 0.9, ease: E }, 7.2);
+      tl.fromTo("#track", { x: 0 }, { x: -1500, duration: 3.4, ease: "none" }, 7.15);
+      tl.to("#s3 > *:not(#band)", { x: -120, opacity: 0, duration: 0.4, ease: "expo.in", stagger: 0.03 }, 10.0);
+      tl.to("#band", { yPercent: 200, duration: 0.45, ease: "expo.in" }, 10.05);
+
+      // ---------- Scene 4 (10.4 – 12.8) ----------
+      tl.from(["#s4-eye", "#s4-idx"], { opacity: 0, y: 24, duration: 0.5, ease: E }, 10.45);
+      const steps = ["#p1", "#p2", "#p3", "#p4"];
+      tl.set(steps, { opacity: 0 }, 0);
+      steps.forEach((s, i) => {
+        const t = 10.5 + i * 0.48;
+        tl.fromTo(s, { opacity: 0, yPercent: 60, scale: 0.92, filter: "blur(16px)" }, { opacity: 1, yPercent: 0, scale: 1, filter: "blur(0px)", duration: 0.4, ease: E }, t);
+        if (i < steps.length - 1) tl.to(s, { opacity: 0, yPercent: -55, filter: "blur(12px)", duration: 0.24, ease: "power2.in" }, t + 0.3);
+        if (i > 0) tl.to("#idx-roll", { y: (-1.2 * i) + "em", duration: 0.35, ease: E }, t);
+      });
+      tl.to("#bar", { scaleX: 1, duration: 1.95, ease: "power1.inOut" }, 10.5);
+      tl.to("#p4", { scale: 1.12, duration: 0.6, ease: "sine.out" }, 12.0);
+
+      // ---------- Scene 5 (12.55 – 15) ----------
+      tl.fromTo("#s5", { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(75% at 50% 50%)", duration: 0.7, ease: "expo.inOut" }, 12.55);
+      tl.from("#halo", { scale: 0.4, opacity: 0, duration: 1.4, ease: E }, 12.7);
+      tl.from("#mark5", { scale: 0, rotation: -30, duration: 0.9, ease: "back.out(1.7)" }, 12.75);
+      tl.from(["#wm1", "#wm2"], { yPercent: 115, duration: 0.9, ease: E, stagger: 0.1 }, 12.95);
+      tl.from("#tag", { opacity: 0, y: 30, duration: 0.7, ease: E }, 13.35);
+      tl.from("#s5-foot > *", { opacity: 0, y: 30, duration: 0.7, ease: E, stagger: 0.1 }, 13.55);
+      tl.to("#mark5", { y: -10, rotation: 4, duration: 1.3, ease: "sine.inOut" }, 13.7);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
